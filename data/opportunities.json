@@ -1,0 +1,357 @@
+{
+  "patterns": [
+    {
+      "pattern": 2,
+      "tickets": 314,
+      "annual_hours": 474.8,
+      "avg_hours": 1.51,
+      "consistency": 0.91,
+      "dev_share": 0.0,
+      "risk": "low",
+      "addressable_hours": 430.9,
+      "annual_savings_usd": 17238,
+      "sap_signal": 1.0,
+      "recommended_mode": "self_heal",
+      "terms": "idoc, 51, status, status 51, bd87",
+      "rank": 1,
+      "name": "IDoc <id> stuck in status 51"
+    },
+    {
+      "pattern": 4,
+      "tickets": 126,
+      "annual_hours": 166.5,
+      "avg_hours": 1.32,
+      "consistency": 0.83,
+      "dev_share": 0.0,
+      "risk": "low",
+      "addressable_hours": 138.7,
+      "annual_savings_usd": 5549,
+      "sap_signal": 1.0,
+      "recommended_mode": "self_heal",
+      "terms": "output, condition record, record, condition, delivery",
+      "rank": 2,
+      "name": "Output not triggered for order <id>"
+    },
+    {
+      "pattern": 7,
+      "tickets": 144,
+      "annual_hours": 148.9,
+      "avg_hours": 1.03,
+      "consistency": 0.84,
+      "dev_share": 0.0,
+      "risk": "low",
+      "addressable_hours": 125.1,
+      "annual_savings_usd": 5005,
+      "sap_signal": 0.94,
+      "recommended_mode": "self_heal",
+      "terms": "partner profile, 56, partner, profile, status 56",
+      "rank": 3,
+      "name": "idoc <id> status 56 - partner profile missing"
+    },
+    {
+      "pattern": 1,
+      "tickets": 92,
+      "annual_hours": 563.5,
+      "avg_hours": 6.11,
+      "consistency": 0.57,
+      "dev_share": 0.21,
+      "risk": "high",
+      "addressable_hours": 101.1,
+      "annual_savings_usd": 4044,
+      "sap_signal": 0.76,
+      "recommended_mode": "needs_dev",
+      "terms": "planned, mrp, planned orders, orders, md04",
+      "rank": 4,
+      "name": "MRP not creating planned orders for material <id>"
+    },
+    {
+      "pattern": 8,
+      "tickets": 187,
+      "annual_hours": 145.1,
+      "avg_hours": 0.77,
+      "consistency": 0.87,
+      "dev_share": 0.0,
+      "risk": "medium",
+      "addressable_hours": 94.9,
+      "annual_savings_usd": 3796,
+      "sap_signal": 0.96,
+      "recommended_mode": "human_in_loop",
+      "terms": "authorization, role, su53, access, role zobject",
+      "rank": 5,
+      "name": "No authorization error SU53 <user>"
+    },
+    {
+      "pattern": 3,
+      "tickets": 89,
+      "annual_hours": 348.2,
+      "avg_hours": 3.9,
+      "consistency": 0.62,
+      "dev_share": 0.62,
+      "risk": "medium",
+      "addressable_hours": 61.7,
+      "annual_savings_usd": 2466,
+      "sap_signal": 0.65,
+      "recommended_mode": "needs_dev",
+      "terms": "job, job zobject, memory, zobject, overnight",
+      "rank": 6,
+      "name": "Job ZSD_DELIVERY_CREATE_NIGHT cancelled - memory dump overnight"
+    },
+    {
+      "pattern": 10,
+      "tickets": 217,
+      "annual_hours": 59.2,
+      "avg_hours": 0.27,
+      "consistency": 0.99,
+      "dev_share": 0.0,
+      "risk": "low",
+      "addressable_hours": 58.3,
+      "annual_savings_usd": 2334,
+      "sap_signal": 1.0,
+      "recommended_mode": "self_heal",
+      "terms": "password, user, reset, password reset, sap",
+      "rank": 7,
+      "name": "unlock sap account <user>"
+    },
+    {
+      "pattern": 6,
+      "tickets": 96,
+      "annual_hours": 153.9,
+      "avg_hours": 1.6,
+      "consistency": 0.85,
+      "dev_share": 0.0,
+      "risk": "high",
+      "addressable_hours": 52.6,
+      "annual_savings_usd": 2104,
+      "sap_signal": 0.85,
+      "recommended_mode": "human_in_loop",
+      "terms": "sales, condition, order, price, record",
+      "rank": 8,
+      "name": "Order <id> blocked, no price found"
+    },
+    {
+      "pattern": 5,
+      "tickets": 62,
+      "annual_hours": 159.7,
+      "avg_hours": 2.57,
+      "consistency": 0.56,
+      "dev_share": 0.26,
+      "risk": "high",
+      "addressable_hours": 26.8,
+      "annual_savings_usd": 1070,
+      "sap_signal": 0.79,
+      "recommended_mode": "needs_dev",
+      "terms": "import, transport, import failed, stms, request",
+      "rank": 9,
+      "name": "transport <id> import failed with rc 8"
+    },
+    {
+      "pattern": 9,
+      "tickets": 41,
+      "annual_hours": 80.0,
+      "avg_hours": 1.95,
+      "consistency": 0.83,
+      "dev_share": 0.0,
+      "risk": "high",
+      "addressable_hours": 26.5,
+      "annual_savings_usd": 1061,
+      "sap_signal": 0.54,
+      "recommended_mode": "human_in_loop",
+      "terms": "period, posting period, posting, closed, company code",
+      "rank": 10,
+      "name": "FI posting blocked for company code <id>"
+    },
+    {
+      "pattern": 0,
+      "tickets": 66,
+      "annual_hours": 709.7,
+      "avg_hours": 10.72,
+      "consistency": 0.8,
+      "dev_share": 1.0,
+      "risk": "high",
+      "addressable_hours": 0.0,
+      "annual_savings_usd": 0,
+      "sap_signal": 0.0,
+      "recommended_mode": "needs_dev",
+      "terms": "report, business, delivery report, field, enhancement",
+      "rank": 11,
+      "name": "Enhancement request: add field to delivery report"
+    },
+    {
+      "pattern": 11,
+      "tickets": 66,
+      "annual_hours": 34.6,
+      "avg_hours": 0.52,
+      "consistency": 0.74,
+      "dev_share": 0.0,
+      "risk": "low",
+      "addressable_hours": 0.0,
+      "annual_savings_usd": 0,
+      "sap_signal": 0.0,
+      "recommended_mode": "manual",
+      "terms": "closed, slow, need, issue, checked user",
+      "rank": 12,
+      "name": "Please check"
+    }
+  ],
+  "runbooks": {
+    "2": {
+      "name": "IDoc <id> stuck in status 51",
+      "symptoms": [
+        "IDoc <id> stuck in status 51",
+        "IDoc error 51 for partner <partner>",
+        "Inbound SHPMNT IDoc failed - status 51 application document not posted"
+      ],
+      "diagnosis_steps": [
+        "Check in BD87",
+        "Check in MM01",
+        "Check in WE02"
+      ],
+      "fix_steps": [
+        "Checked IDoc <id> in BD87. Error was material <id> missing in plant <id>. Extended material view via MM01 and reprocessed IDoc with BD87. Status now 53.",
+        "Root cause: master data missing for material <id> plant <id>. Corrected data and reprocessed in BD87, IDoc posted successfully (status 53)."
+      ],
+      "approval_gate": "No approval needed for the fix itself. Agent acts, logs every action, and a human reviews the daily digest.",
+      "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.",
+      "success_metric": "Mean handling time 1.51 h -> < 0.25 h; reopen rate < 2%; weekly auto-resolution share tracked.",
+      "source": "offline",
+      "evidence_tickets": [
+        "INC100001",
+        "INC100007",
+        "INC100013",
+        "INC100015",
+        "INC100020"
+      ]
+    },
+    "4": {
+      "name": "Output not triggered for order <id>",
+      "symptoms": [
+        "Output not triggered for order <id>",
+        "Delivery note output ZINV not generated for delivery <id>",
+        "Delivery note output BA00 not generated for delivery <id>"
+      ],
+      "diagnosis_steps": [
+        "Check in NACE",
+        "Check in VL02N"
+      ],
+      "fix_steps": [
+        "Condition record for output type RD00 missing for partner <partner>. Created condition record via NACE and reprocessed output for delivery <id>.",
+        "Condition record for output type BA00 missing for partner <partner>. Created condition record via NACE and reprocessed output for delivery <id>."
+      ],
+      "approval_gate": "No approval needed for the fix itself. Agent acts, logs every action, and a human reviews the daily digest.",
+      "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.",
+      "success_metric": "Mean handling time 1.32 h -> < 0.25 h; reopen rate < 2%; weekly auto-resolution share tracked.",
+      "source": "offline",
+      "evidence_tickets": [
+        "INC100014",
+        "INC100043",
+        "INC100071",
+        "INC100084",
+        "INC100094"
+      ]
+    },
+    "7": {
+      "name": "idoc <id> status 56 - partner profile missing",
+      "symptoms": [
+        "idoc <id> status 56 - partner profile missing",
+        "IDoc with errors added (56) from <partner>",
+        "idoc with errors added (56) from walmart_us"
+      ],
+      "diagnosis_steps": [
+        "Check in BD87",
+        "Check in WE20",
+        "Check in WE05"
+      ],
+      "fix_steps": [
+        "Partner profile for <partner> missing in WE20 for inbound DESADV. Maintained inbound parameters, reprocessed IDoc <id> via BD87.",
+        "Partner profile for <partner> missing in WE20 for inbound ORDERS. Maintained inbound parameters, reprocessed IDoc <id> via BD87."
+      ],
+      "approval_gate": "No approval needed for the fix itself. Agent acts, logs every action, and a human reviews the daily digest.",
+      "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.",
+      "success_metric": "Mean handling time 1.03 h -> < 0.25 h; reopen rate < 2%; weekly auto-resolution share tracked.",
+      "source": "offline",
+      "evidence_tickets": [
+        "INC100000",
+        "INC100003",
+        "INC100004",
+        "INC100011",
+        "INC100016"
+      ]
+    },
+    "1": {
+      "name": "MRP not creating planned orders for material <id>",
+      "symptoms": [
+        "MRP not creating planned orders for material <id>",
+        "Planned orders missing in MD04 for <id>",
+        "MRP run result wrong for plant <id>"
+      ],
+      "diagnosis_steps": [
+        "Check in MD04",
+        "Check in MM02"
+      ],
+      "fix_steps": [
+        "Changed lot sizing procedure in MM02, monitoring.",
+        "Reran MRP for plant <id> after correcting MRP type, issue recurs for other materials."
+      ],
+      "approval_gate": "Agent gathers evidence and drafts a WRICEF / change request. A developer implements; transport follows normal change control.",
+      "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.",
+      "success_metric": "Mean handling time 6.11 h -> n/a; reopen rate < 2%; weekly auto-resolution share tracked.",
+      "source": "offline",
+      "evidence_tickets": [
+        "INC100009",
+        "INC100040",
+        "INC100046",
+        "INC100058",
+        "INC100061"
+      ]
+    },
+    "8": {
+      "name": "No authorization error SU53 <user>",
+      "symptoms": [
+        "No authorization error SU53 <user>",
+        "User <user> not authorised to execute transaction",
+        "Missing authorization object V_VBAK_VKO for <user>"
+      ],
+      "diagnosis_steps": [
+        "Check in SU53",
+        "Check in PFCG"
+      ],
+      "fix_steps": [
+        "Reviewed SU53 for <user>, missing M_BEST_EKG. Added to role Z_WM_OPERATOR in PFCG after manager approval, regenerated profile. User confirmed access.",
+        "Reviewed SU53 for <user>, missing S_TCODE. Added to role Z_WM_OPERATOR in PFCG after manager approval, regenerated profile. User confirmed access."
+      ],
+      "approval_gate": "Agent prepares the fix and a named approver (line manager / functional owner) must approve before it is applied.",
+      "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.",
+      "success_metric": "Mean handling time 0.77 h -> < 0.5 h; reopen rate < 2%; weekly auto-resolution share tracked.",
+      "source": "offline",
+      "evidence_tickets": [
+        "INC100006",
+        "INC100012",
+        "INC100022",
+        "INC100031",
+        "INC100034"
+      ]
+    }
+  },
+  "merge_log": [
+    {
+      "cluster_a": "1",
+      "cluster_b": "6",
+      "similarity": 0.541
+    },
+    {
+      "cluster_a": "2",
+      "cluster_b": "10",
+      "similarity": 0.565
+    },
+    {
+      "cluster_a": "3",
+      "cluster_b": "12",
+      "similarity": 0.635
+    },
+    {
+      "cluster_a": "4",
+      "cluster_b": "14",
+      "similarity": 0.608
+    }
+  ]
+}
