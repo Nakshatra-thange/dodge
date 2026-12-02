@@ -1,0 +1,17 @@
+cluster,tickets,share_pct,total_hours,avg_hours,top_terms,example
+9,66,4.4,707.8,10.72,"report, business, delivery report, field, enhancement",URGENT: Enhancement request: add field to delivery report
+7,92,6.1,562.0,6.11,"planned, mrp, planned orders, orders, md04",MRP run result wrong for plant IN03
+5,89,5.9,347.2,3.9,"job, job zobject, memory, zobject, overnight","SM37 job Z_MM_GR_RECON_BATCH exceeded runtime, high memory consumption"
+6,157,10.5,241.0,1.54,"idoc, idoc bd87, 51, bd87, material",IDoc 8784472079031445 stuck in status 51
+1,157,10.5,232.5,1.48,"data, idoc, 51, status, status 51",URGENT: Inbound ORDERS IDoc failed - status 51 application document no
+11,126,8.4,166.0,1.32,"output, condition record, record, condition, delivery",Output not triggered for order 4530776478
+15,62,4.1,159.2,2.57,"import, transport, import failed, stms, request",URGENT: Transport DEVK928131 import failed with RC 12
+0,96,6.4,153.5,1.6,"sales, condition, order, price, record","Order 4599600766 blocked, no price found"
+8,41,2.7,79.8,1.95,"period, posting period, posting, closed, company code",Cannot post document - posting period 11/2026 closed
+4,74,4.9,78.0,1.05,"partner profile, partner, 56, profile, status 56",IDoc with errors added (56) from RELIANCE_IN
+12,95,6.3,77.5,0.82,"role, authorization, access, transaction, change authorization",No authorization error SU53 rkumar88
+14,70,4.7,70.5,1.01,"partner profile, 56, profile, partner, idoc status",idoc 4800335628534889 status 56 - partner profile missing
+3,92,6.1,67.2,0.73,"authorization, su53, authorization object, missing authorization, object",Missing authorization object M_BEST_EKG for jchen59
+13,66,4.4,34.5,0.52,"closed, slow, need, issue, checked user",General question about SAP
+10,114,7.6,30.5,0.27,"password, sap, initial, initial password, unlock",unlock sap account jchen91
+2,103,6.9,28.5,0.28,"password, reset, password reset, user, locked",Unlock SAP account lfischer9
