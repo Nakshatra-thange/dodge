@@ -100,7 +100,7 @@ _Drafts for human review - every step must be validated by a consultant before a
 
 **Rollback:** Record before-values for every changed object; revert from the audit log if the user reports regression.
 
-**Success metric:** Mean handling time 6.11 h -> n/a; reopen rate < 2%; weekly auto-resolution share tracked.
+**Success metric:** Mean handling time 6.11 h; track reduction from AI-drafted diagnosis and WRICEF specs, and recurrence of this incident trending to zero once the fix ships.
 
 **Evidence tickets:** INC100009, INC100040, INC100046, INC100058, INC100061
 
@@ -128,3 +128,173 @@ _Drafts for human review - every step must be validated by a consultant before a
 **Success metric:** Mean handling time 0.77 h -> < 0.5 h; reopen rate < 2%; weekly auto-resolution share tracked.
 
 **Evidence tickets:** INC100006, INC100012, INC100022, INC100031, INC100034
+
+
+## #6 Job ZSD_DELIVERY_CREATE_NIGHT cancelled - memory dump overnight
+**Mode:** `needs_dev` | **Risk:** medium | **Addressable:** 62 h/yr ($2,466) | **Draft source:** offline
+
+**Symptoms**
+- Job ZSD_DELIVERY_CREATE_NIGHT cancelled - memory dump overnight
+- job z_mm_gr_recon_batch cancelled - memory dump overnight
+- SM37 job ZSD_DELIVERY_CREATE_NIGHT exceeded runtime, high memory consumption
+
+**Diagnosis**
+- Check in SM37
+- Check in ST22
+
+**Fix**
+- Restarted job ZSD_DELIVERY_CREATE_NIGHT with smaller variant and increased memory quota. Recommend code optimisation of custom report, root cause is inefficient select in custom code.
+- Restarted job Z_MM_GR_RECON_BATCH with smaller variant and increased memory quota. Recommend code optimisation of custom report, root cause is inefficient select in custom code.
+
+**Approval gate:** Agent gathers evidence and drafts a WRICEF / change request. A developer implements; transport follows normal change control.
+
+**Rollback:** Record before-values for every changed object; revert from the audit log if the user reports regression.
+
+**Success metric:** Mean handling time 3.9 h; track reduction from AI-drafted diagnosis and WRICEF specs, and recurrence of this incident trending to zero once the fix ships.
+
+**Evidence tickets:** INC100017, INC100025, INC100038, INC100050, INC100067
+
+
+## #7 unlock sap account <user>
+**Mode:** `self_heal` | **Risk:** low | **Addressable:** 58 h/yr ($2,334) | **Draft source:** offline
+
+**Symptoms**
+- unlock sap account <user>
+- User <user> locked out of SAP
+- Password reset request for <user>
+
+**Diagnosis**
+- Check in SU01
+
+**Fix**
+- Verified user identity, unlocked <user> in SU01 and set initial password. User must change at next logon.
+- Account <user> unlocked via SU01, password reset, user informed.
+
+**Approval gate:** No approval needed for the fix itself. Agent acts, logs every action, and a human reviews the daily digest.
+
+**Rollback:** Record before-values for every changed object; revert from the audit log if the user reports regression.
+
+**Success metric:** Mean handling time 0.27 h -> < 0.25 h; reopen rate < 2%; weekly auto-resolution share tracked.
+
+**Evidence tickets:** INC100002, INC100008, INC100018, INC100019, INC100026
+
+
+## #8 Order <id> blocked, no price found
+**Mode:** `human_in_loop` | **Risk:** high | **Addressable:** 53 h/yr ($2,104) | **Draft source:** offline
+
+**Symptoms**
+- Order <id> blocked, no price found
+- Pricing error in sales order <id> - condition K007 missing
+- Pricing error in sales order <id> - condition PR00 missing
+
+**Diagnosis**
+- Check in VK11
+- Check in VK12
+
+**Fix**
+- No valid condition record for K007 / material <id>. Created record in VK11 after sales approval, repriced order <id>.
+- No valid condition record for MWST / material <id>. Created record in VK11 after sales approval, repriced order <id>.
+
+**Approval gate:** Agent prepares the fix and a named approver (line manager / functional owner) must approve before it is applied.
+
+**Rollback:** Record before-values for every changed object; revert from the audit log if the user reports regression.
+
+**Success metric:** Mean handling time 1.6 h -> < 0.5 h; reopen rate < 2%; weekly auto-resolution share tracked.
+
+**Evidence tickets:** INC100029, INC100049, INC100052, INC100053, INC100056
+
+
+## #9 transport <id> import failed with rc 8
+**Mode:** `needs_dev` | **Risk:** high | **Addressable:** 27 h/yr ($1,070) | **Draft source:** offline
+
+**Symptoms**
+- transport <id> import failed with rc 8
+- Transport <id> import failed with RC 12
+- STMS import error for request <id>
+
+**Diagnosis**
+- Check in STMS
+
+**Fix**
+- Missing prerequisite transport imported first, then <id> re-imported successfully.
+- Escalated to developer to correct syntax error in <id>.
+
+**Approval gate:** Agent gathers evidence and drafts a WRICEF / change request. A developer implements; transport follows normal change control.
+
+**Rollback:** Record before-values for every changed object; revert from the audit log if the user reports regression.
+
+**Success metric:** Mean handling time 2.57 h; track reduction from AI-drafted diagnosis and WRICEF specs, and recurrence of this incident trending to zero once the fix ships.
+
+**Evidence tickets:** INC100005, INC100024, INC100032, INC100037, INC100039
+
+
+## #10 FI posting blocked for company code <id>
+**Mode:** `human_in_loop` | **Risk:** high | **Addressable:** 26 h/yr ($1,061) | **Draft source:** offline
+
+**Symptoms**
+- FI posting blocked for company code <id>
+- Cannot post document - posting period 11/<id> closed
+- FI posting blocked for company code US02
+
+**Diagnosis**
+- Check in OB52
+
+**Fix**
+- Opened posting period 11/<id> temporarily in OB52 after controller approval, document posted, period closed again.
+- Opened posting period 10/<id> temporarily in OB52 after controller approval, document posted, period closed again.
+
+**Approval gate:** Agent prepares the fix and a named approver (line manager / functional owner) must approve before it is applied.
+
+**Rollback:** Record before-values for every changed object; revert from the audit log if the user reports regression.
+
+**Success metric:** Mean handling time 1.95 h -> < 0.5 h; reopen rate < 2%; weekly auto-resolution share tracked.
+
+**Evidence tickets:** INC100041, INC100072, INC100086, INC100138, INC100146
+
+
+## #11 Enhancement request: add field to delivery report
+**Mode:** `needs_dev` | **Risk:** high | **Addressable:** 0 h/yr ($0) | **Draft source:** offline
+
+**Symptoms**
+- Enhancement request: add field to delivery report
+- Change request - new validation in order entry for <partner>
+- Request to modify custom report for IN03
+
+**Diagnosis**
+- Collect logs and similar past tickets
+
+**Fix**
+- Implemented via BAdI enhancement, regression tested, transport <id>.
+- Spec reviewed with business, development effort estimated, work scheduled for next release.
+
+**Approval gate:** Agent gathers evidence and drafts a WRICEF / change request. A developer implements; transport follows normal change control.
+
+**Rollback:** Record before-values for every changed object; revert from the audit log if the user reports regression.
+
+**Success metric:** Mean handling time 10.72 h; track reduction from AI-drafted diagnosis and WRICEF specs, and recurrence of this incident trending to zero once the fix ships.
+
+**Evidence tickets:** INC100023, INC100063, INC100073, INC100129, INC100143
+
+
+## #12 Please check
+**Mode:** `manual` | **Risk:** low | **Addressable:** 0 h/yr ($0) | **Draft source:** offline
+
+**Symptoms**
+- Please check
+- Issue with transaction
+- Need info on report
+
+**Diagnosis**
+- Collect logs and similar past tickets
+
+**Fix**
+- Could not reproduce, closed after no response.
+- Checked with user, no issue found.
+
+**Approval gate:** Keep manual. Agent only assembles context (similar tickets, logs) for the human resolver.
+
+**Rollback:** Record before-values for every changed object; revert from the audit log if the user reports regression.
+
+**Success metric:** Mean handling time 0.52 h; agent only assembles context - track time-to-context saved per ticket.
+
+**Evidence tickets:** INC100010, INC100021, INC100028, INC100042, INC100048

@@ -1,7 +1,4 @@
-"""
-Load a ticket export (ServiceNow / Jira / custom CSV) into one clean schema.
-Anything that isn't in the file is filled with a safe default.
-"""
+
 
 import re
 

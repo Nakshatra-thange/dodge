@@ -1,10 +1,4 @@
-"""
-Merge near-duplicate clusters.
 
-KMeans (and silhouette) tend to over-split big incident types. We merge any two
-clusters whose centroids are very similar (cosine >= threshold). The merge log is
-returned so a human (the FDE) can see - and later undo - every decision.
-"""
 
 import numpy as np
 import pandas as pd

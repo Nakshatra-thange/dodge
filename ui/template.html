@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dodge Scout - Automation Opportunity Scanner</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#14171f;--mute:#6b7280;--line:#e4e7ec;--brand:#4f46e5;
+  --green:#047857;--greenbg:#d1fae5;--blue:#1d4ed8;--bluebg:#dbeafe;--amber:#b45309;--amberbg:#fef3c7;
+  --gray:#4b5563;--graybg:#e5e7eb;--red:#b91c1c;--redbg:#fee2e2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:#111827;color:#fff;padding:14px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.2px}
+header .sub{color:#9ca3af;font-size:12px}
+header .spacer{flex:1}
+header input[type=text]{background:#1f2937;border:1px solid #374151;color:#fff;border-radius:6px;padding:6px 8px;width:190px}
+main{max-width:1440px;margin:0 auto;padding:20px 24px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.card h2{font-size:14px;margin:0 0 10px;font-weight:650}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi .v{font-size:24px;font-weight:700;letter-spacing:-.3px}
+.kpi .l{color:var(--mute);font-size:12px;margin-top:2px}
+.kpi.hl{background:#eef2ff;border-color:#c7d2fe}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 24px}
+.controls label{display:block;font-size:12px;color:var(--mute)}
+.controls label b{color:var(--ink);font-weight:650}
+.controls input[type=range]{width:100%}
+.controls input[type=number]{width:70px}
+.risk{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mute)}
+button,.btn{font:inherit;border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 12px;cursor:pointer}
+button:hover,.btn:hover{background:#f3f4f6}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover{background:#4338ca}
+button:disabled{opacity:.45;cursor:not-allowed}
+header button,header .btn{background:#1f2937;border-color:#374151;color:#fff}
+header button:hover,header .btn:hover{background:#374151}
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.toolbar .spacer{flex:1}
+table{width:100%;border-collapse:collapse}
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--mute);text-align:left;padding:8px 5px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 5px;border-bottom:1px solid var(--line);vertical-align:middle}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.row{cursor:pointer}
+tr.row:hover td{background:#fafafa}
+tr.off td{opacity:.45}
+tr.detail td{background:#fafbff;padding:16px;cursor:default}
+input.name{border:1px solid transparent;background:transparent;font:inherit;font-weight:600;width:100%;min-width:180px;padding:3px 4px;border-radius:5px}
+input.name:hover,input.name:focus{border-color:var(--line);background:#fff;outline:none}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-self_heal{background:var(--greenbg);color:var(--green)}
+.b-human_in_loop{background:var(--bluebg);color:var(--blue)}
+.b-needs_dev{background:var(--amberbg);color:var(--amber)}
+.b-manual{background:var(--graybg);color:var(--gray)}
+.r-low{background:var(--greenbg);color:var(--green)}
+.r-medium{background:var(--amberbg);color:var(--amber)}
+.r-high{background:var(--redbg);color:var(--red)}
+.bar{display:inline-block;width:34px;height:6px;background:var(--graybg);border-radius:3px;vertical-align:middle;margin-right:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand)}
+.mute{color:var(--mute)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.detail ul{margin:6px 0 0;padding-left:18px}
+.detail li{margin-bottom:6px}
+.detail textarea{width:100%;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:6px;resize:vertical}
+.detail label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--mute);margin-top:8px}
+.waves{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.wave{border:1px solid var(--line);border-radius:10px;padding:12px}
+.wave h3{margin:0 0 2px;font-size:13px}
+.wave .big{font-size:20px;font-weight:700}
+.wave ul{margin:8px 0 0;padding-left:18px;font-size:13px}
+.empty{padding:60px 20px;text-align:center;color:var(--mute)}
+details{font-size:13px;color:var(--mute)}
+details summary{cursor:pointer;color:var(--ink);font-weight:600}
+code{background:#eef0f3;padding:1px 5px;border-radius:4px;font-size:12px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.controls{grid-template-columns:1fr 1fr}.waves,.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Dodge Scout</h1>
+    <div class="sub">Automation Opportunity Scanner &middot; run it on a prospect's ticket export, see the ROI in one meeting</div>
+  </div>
+  <span id="synthBadge" class="badge b-needs_dev" style="display:none">SYNTHETIC DEMO DATA</span>
+  <div class="spacer"></div>
+  <input type="text" id="customer" value="Sample Customer" aria-label="Customer name" placeholder="Customer name">
+  <label class="btn" for="file">Load opportunities.json</label>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</header>
+
+<main id="app"></main>
+
+<script>
+(function(){
+'use strict';
+const EMBEDDED = /*__DATA__*/null;
+
+const RISK_ORDER = {low:0, medium:1, high:2};
+const MODE_LABEL = {self_heal:'Self-heal', human_in_loop:'Human-in-the-loop', needs_dev:'Needs dev', manual:'Keep manual'};
+const RB_ARRAYS = [['symptoms','Symptoms (one per line)'],['diagnosis_steps','Diagnosis steps'],['fix_steps','Fix steps']];
+const RB_TEXTS = [['approval_gate','Approval gate'],['rollback','Rollback'],['success_metric','Success metric']];
+
+const defaults = () => ({rate:40, realisation:100, selfHealThr:0.6, devAccel:30,
+                         riskMult:{low:1, medium:0.75, high:0.4}});
+let A = defaults();
+let S = {patterns:[], sel:new Set(), open:null, history:[], meta:{}};
+
+/* ---------- pure logic (mirrors scout/roi.py) ---------- */
+function classify(p, a){
+  if (p.dev_share >= 0.2) return 'needs_dev';
+  if (p.sap_signal < 0.15) return 'manual';
+  if (p.consistency >= a.selfHealThr && p.risk === 'low') return 'self_heal';
+  if (p.consistency >= 0.4) return 'human_in_loop';
+  return 'manual';
+}
+function metrics(p, a){
+  const signalOk = p.sap_signal >= 0.15 ? 1 : 0;
+  const addr = p.annual_hours * p.consistency * (1 - p.dev_share) * a.riskMult[p.risk] * signalOk * (a.realisation/100);
+  const dev  = p.annual_hours * p.dev_share * (a.devAccel/100);
+  return {mode: classify(p, a), addr, dev, total: addr + dev, usd: (addr + dev) * a.rate};
+}
+function mergeGroup(group){
+  const T = group.reduce((s,p)=>s+p.tickets,0);
+  const w = f => group.reduce((s,p)=>s+p[f]*p.tickets,0)/T;
+  const big = group.slice().sort((a,b)=>b.annual_hours-a.annual_hours)[0];
+  return {
+    id:'m'+Date.now()+Math.floor(Math.random()*1000), name:big.name, tickets:T,
+    annual_hours: group.reduce((s,p)=>s+p.annual_hours,0),
+    consistency:+w('consistency').toFixed(3), dev_share:+w('dev_share').toFixed(3), sap_signal:+w('sap_signal').toFixed(3),
+    risk: group.map(p=>p.risk).sort((a,b)=>RISK_ORDER[b]-RISK_ORDER[a])[0],
+    runbook: big.runbook, samples: group.flatMap(p=>p.samples).slice(0,6),
+    approved: group.some(p=>p.approved),
+    merged_from: group.flatMap(p=>p.merged_from.length ? p.merged_from : [p.name])
+  };
+}
+window.__scoutLogic = {classify, metrics, mergeGroup};   // exposed for testing
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const usd = n => '$' + fmt(n);
+const pct = n => (n*100).toFixed(0) + '%';
+const badge = m => `<span class="badge b-${m}">${MODE_LABEL[m]}</span>`;
+
+function normRb(rb){
+  if (!rb) return null;
+  return {symptoms:rb.symptoms||[], diagnosis_steps:rb.diagnosis_steps||[], fix_steps:rb.fix_steps||[],
+          approval_gate:rb.approval_gate||'', rollback:rb.rollback||'', success_metric:rb.success_metric||'',
+          evidence_tickets:rb.evidence_tickets||[], source:rb.source||'offline'};
+}
+function load(d){
+  const samples = d.samples || {}, rbs = d.runbooks || {};
+  S.meta = d.meta || {};
+  S.patterns = (d.patterns || []).map(r => ({
+    id:String(r.pattern), name:r.name || ('Pattern '+r.pattern), tickets:r.tickets, annual_hours:r.annual_hours,
+    consistency:r.consistency, dev_share:r.dev_share, risk:r.risk,
+    sap_signal:(r.sap_signal==null ? 1 : r.sap_signal),
+    runbook:normRb(rbs[String(r.pattern)]), samples:samples[String(r.pattern)] || [],
+    approved:true, merged_from:[]
+  }));
+  S.patterns.forEach(p => { p.approved = classify(p, A) !== 'manual'; });
+  S.sel = new Set(); S.open = null; S.history = [];
+  $('synthBadge').style.display = S.meta.synthetic ? '' : 'none';
+  render();
+}
+
+function totals(){
+  let tk=0, eff=0, addr=0, dev=0;
+  for (const p of S.patterns){
+    tk += p.tickets; eff += p.annual_hours;
+    if (!p.approved) continue;
+    const m = metrics(p, A); addr += m.addr; dev += m.dev;
+  }
+  const total = addr + dev;
+  return {tk, eff, addr, dev, total, usd: total*A.rate, share: eff ? total/eff : 0};
+}
+function waves(){
+  const order = [['self_heal','Wave 1 - Self-heal','Agent resolves; humans review a daily digest.'],
+                 ['human_in_loop','Wave 2 - Human-in-the-loop','Agent prepares the fix; a named approver signs off.'],
+                 ['needs_dev','Wave 3 - Dev-assisted','Agent drafts WRICEF / ABAP output; developers review and transport.']];
+  return order.map(([mode,title,desc]) => {
+    const items = S.patterns.filter(p=>p.approved).map(p=>({p,m:metrics(p,A)}))
+                   .filter(x=>x.m.mode===mode).sort((a,b)=>b.m.total-a.m.total);
+    const hours = items.reduce((s,x)=>s+x.m.total,0);
+    return {mode,title,desc,items,hours,usd:hours*A.rate};
+  });
+}
+
+/* ---------- rendering ---------- */
+function controlsHtml(){
+  return `<div class="card"><h2>Assumptions <span class="mute" style="font-weight:400">- adjust live in the meeting</span></h2>
+    <div class="controls">
+      <label>Blended cost per hour: <b id="l_rate">${usd(A.rate)}</b><br><input type="range" id="rate" min="10" max="150" step="5" value="${A.rate}"></label>
+      <label>Share of addressable work actually removed: <b id="l_real">${A.realisation}%</b><br><input type="range" id="realisation" min="10" max="100" step="5" value="${A.realisation}"></label>
+      <label>Self-heal needs fix consistency &ge; <b id="l_thr">${A.selfHealThr.toFixed(2)}</b><br><input type="range" id="selfHealThr" min="0.4" max="0.95" step="0.05" value="${A.selfHealThr}"></label>
+      <label>AI dev acceleration on code work: <b id="l_dev">${A.devAccel}%</b><br><input type="range" id="devAccel" min="0" max="70" step="5" value="${A.devAccel}"></label>
+    </div>
+    <div class="risk" style="margin-top:12px">Risk haircut (share kept):
+      low <input type="number" id="rm_low" min="0" max="1" step="0.05" value="${A.riskMult.low}">
+      medium <input type="number" id="rm_medium" min="0" max="1" step="0.05" value="${A.riskMult.medium}">
+      high <input type="number" id="rm_high" min="0" max="1" step="0.05" value="${A.riskMult.high}">
+      <span class="spacer" style="flex:1"></span>
+      <button data-act="resetA">Reset assumptions</button>
+    </div></div>`;
+}
+function renderControls(){ $('controls').innerHTML = controlsHtml(); bindControls(); }
+function ensureSkeleton(){
+  if ($('tbl')) return;
+  $('app').innerHTML = '<div id="kpis"></div><div id="controls"></div><div id="tbl"></div><div id="wv"></div><div id="act"></div>';
+  renderControls();
+}
+
+function render(){
+  const app = $('app');
+  if (!S.patterns.length){
+    app.innerHTML = '<div class="card empty"><h2>No data loaded</h2><p>Run <code>python run_day2.py --top 12</code> then <code>python build_ui.py</code>, or load an <code>opportunities.json</code> with the button above.</p></div>';
+    return;
+  }
+  const T = totals();
+  const rows = S.patterns.map(p=>({p,m:metrics(p,A)})).sort((a,b)=>b.m.total-a.m.total);
+  const W = waves();
+
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="v">${fmt(T.tk)}</div><div class="l">tickets analysed &middot; ${fmt(T.eff)} h/yr effort</div></div>
+    <div class="kpi"><div class="v">${fmt(T.addr)} h</div><div class="l">automatable per year (approved patterns)</div></div>
+    <div class="kpi"><div class="v">${fmt(T.dev)} h</div><div class="l">dev work accelerated (WRICEF / ABAP)</div></div>
+    <div class="kpi hl"><div class="v">${usd(T.usd)}</div><div class="l">annual savings at ${usd(A.rate)}/h</div></div>
+    <div class="kpi"><div class="v">${pct(T.share)}</div><div class="l">of total support effort</div></div>
+  </div>`;
+
+  const body = rows.map(({p,m},i)=>{
+    let h = `<tr class="row ${p.approved?'':'off'}" data-id="${esc(p.id)}">
+      <td><input type="checkbox" data-act="sel" data-id="${esc(p.id)}" ${S.sel.has(p.id)?'checked':''} title="Select to merge"></td>
+      <td><input type="checkbox" data-act="on" data-id="${esc(p.id)}" ${p.approved?'checked':''} title="Include in plan"></td>
+      <td class="mute">${i+1}</td>
+      <td><input class="name" data-act="name" data-id="${esc(p.id)}" value="${esc(p.name)}" title="${esc(p.name)}">${p.merged_from.length?`<div class="mute" style="font-size:11px;padding-left:4px">merged: ${p.merged_from.map(esc).join(' + ')}</div>`:''}</td>
+      <td class="n">${fmt(p.tickets)}</td>
+      <td class="n">${fmt(p.annual_hours)}</td>
+      <td><span class="bar"><i style="width:${Math.round(p.consistency*100)}%"></i></span>${p.consistency.toFixed(2)}</td>
+      <td class="n">${pct(p.dev_share)}</td>
+      <td><span class="badge r-${p.risk}">${p.risk}</span></td>
+      <td>${badge(m.mode)}</td>
+      <td class="n">${fmt(m.addr)}</td>
+      <td class="n">${fmt(m.dev)}</td>
+      <td class="n"><b>${usd(m.usd)}</b></td></tr>`;
+    if (S.open === p.id) h += `<tr class="detail"><td colspan="13">${detail(p,m)}</td></tr>`;
+    return h;
+  }).join('');
+
+  const table = `<div class="card"><div class="toolbar"><h2 style="margin:0">Incident patterns</h2>
+      <span class="mute">click a row for evidence &amp; runbook &middot; rename inline &middot; untick "On" to exclude</span>
+      <span class="spacer"></span>
+      <button data-act="merge" ${S.sel.size<2?'disabled':''}>Merge selected (${S.sel.size})</button>
+      <button data-act="undo" ${S.history.length?'':'disabled'}>Undo merge</button></div>
+    <div style="overflow-x:auto"><table><thead><tr>
+      <th title="Select rows to merge">Merge</th><th title="Include in plan">On</th><th>#</th><th>Pattern</th><th class="n">Tickets</th><th class="n">Effort h</th><th>Consistency</th>
+      <th class="n">Code fix</th><th>Risk</th><th>Mode</th><th class="n" title="Automatable hours per year">Auto h</th><th class="n" title="Dev-assist hours per year">Dev h</th><th class="n">Savings/yr</th>
+    </tr></thead><tbody>${body}</tbody></table></div></div>`;
+
+  const wv = `<div class="card"><h2>Suggested rollout</h2><div class="waves">${W.map(w=>`
+    <div class="wave"><h3>${w.title}</h3><div class="mute" style="font-size:12px">${esc(w.desc)}</div>
+      <div class="big">${fmt(w.hours)} h <span class="mute" style="font-size:13px;font-weight:400">&middot; ${usd(w.usd)}/yr</span></div>
+      <ul>${w.items.map(x=>`<li>${esc(x.p.name)} <span class="mute">(${fmt(x.m.total)} h)</span></li>`).join('')||'<li class="mute">none</li>'}</ul></div>`).join('')}
+    </div></div>`;
+
+  const actions = `<div class="card"><div class="toolbar"><h2 style="margin:0">Export</h2><span class="spacer"></span>
+      <button data-act="csv">Download CSV</button>
+      <button class="primary" data-act="report">Download CIO report (HTML)</button></div>
+      <details style="margin-top:8px"><summary>How is this scored?</summary>
+      <p><b>Automatable hours</b> = yearly effort &times; fix consistency &times; (1 &minus; code-fix share) &times; risk haircut &times; realisation.
+      <b>Fix consistency</b> = share of tickets resolved by one of the pattern's two standard fixes. <b>Code-fix share</b> = share of fixes that needed a developer, custom code or a transport.
+      <b>Dev-assist hours</b> = yearly effort &times; code-fix share &times; dev acceleration. Patterns with a code-fix share &ge; 20% are "Needs dev"; patterns with no concrete SAP signal stay manual.
+      All signals come from the ticket export itself - nothing is assumed about the customer's landscape.</p></details></div>`;
+
+  ensureSkeleton();
+  $('kpis').innerHTML = kpis; $('tbl').innerHTML = table; $('wv').innerHTML = wv; $('act').innerHTML = actions;
+}
+
+function detail(p, m){
+  const samples = p.samples.map(s=>`<li><b>${esc(s.id)}</b> ${esc(s.issue)}<br><span class="mute">Fix: ${esc(s.fix)}</span></li>`).join('')
+                  || '<li class="mute">No sample tickets bundled.</li>';
+  let rb;
+  if (p.runbook){
+    const r = p.runbook;
+    rb = RB_ARRAYS.map(([k,lbl])=>`<label>${lbl}<textarea rows="3" data-act="rb" data-id="${esc(p.id)}" data-field="${k}" data-arr="1">${esc(r[k].join('\n'))}</textarea></label>`).join('')
+       + RB_TEXTS.map(([k,lbl])=>`<label>${lbl}<textarea rows="2" data-act="rb" data-id="${esc(p.id)}" data-field="${k}">${esc(r[k])}</textarea></label>`).join('')
+       + `<p class="mute" style="font-size:12px;margin-bottom:0">Draft source: ${esc(r.source)} &middot; evidence: ${r.evidence_tickets.map(esc).join(', ')||'-'}</p>`;
+  } else {
+    rb = '<p class="mute">No runbook drafted for this pattern. Re-run <code>python run_day2.py --top 12</code> and rebuild.</p>';
+  }
+  return `<div class="grid2"><div><b>Evidence - sample tickets</b><ul>${samples}</ul>
+    <p class="mute" style="font-size:12px">Why "${MODE_LABEL[m.mode]}": consistency ${p.consistency.toFixed(2)}, code-fix share ${pct(p.dev_share)}, risk ${p.risk}, SAP signal ${pct(p.sap_signal)}.</p></div>
+    <div><b>Draft runbook</b> <span class="mute">(editable - a consultant must validate before automation)</span>${rb}</div></div>`;
+}
+
+/* ---------- events ---------- */
+function bindControls(){
+  const LBL = {rate:['l_rate', v=>usd(v)], realisation:['l_real', v=>v+'%'],
+               selfHealThr:['l_thr', v=>v.toFixed(2)], devAccel:['l_dev', v=>v+'%']};
+  const bind = (id, fn) => { const el=$(id); if (!el) return;
+    el.addEventListener('input', ()=>{ const v=parseFloat(el.value); fn(v); $(LBL[id][0]).textContent = LBL[id][1](v); render(); }); };
+  bind('rate', v=>A.rate=v);
+  bind('realisation', v=>A.realisation=v);
+  bind('selfHealThr', v=>A.selfHealThr=v);
+  bind('devAccel', v=>A.devAccel=v);
+  ['low','medium','high'].forEach(k=>{
+    const el=$('rm_'+k);
+    if (el) el.addEventListener('change', ()=>{ const v=parseFloat(el.value); A.riskMult[k]=isNaN(v)?A.riskMult[k]:Math.min(1,Math.max(0,v)); render(); });
+  });
+}
+function byId(id){ return S.patterns.find(p=>p.id===id); }
+
+document.addEventListener('change', e=>{
+  const t = e.target, act = t.dataset && t.dataset.act;
+  if (!act) return;
+  const p = byId(t.dataset.id);
+  if (act==='sel'){ t.checked ? S.sel.add(t.dataset.id) : S.sel.delete(t.dataset.id); render(); }
+  else if (act==='on' && p){ p.approved = t.checked; render(); }
+  else if (act==='name' && p){ p.name = t.value.trim() || p.name; render(); }
+  else if (act==='rb' && p && p.runbook){
+    const f = t.dataset.field;
+    p.runbook[f] = t.dataset.arr ? t.value.split('\n').map(s=>s.trim()).filter(Boolean) : t.value;
+  }
+});
+document.addEventListener('click', e=>{
+  const t = e.target;
+  const act = t.dataset && t.dataset.act;
+  if (act==='merge') return doMerge();
+  if (act==='undo')  return undo();
+  if (act==='resetA'){ A = defaults(); renderControls(); return render(); }
+  if (act==='csv')   return download('dodge-scout-opportunities.csv', toCsv(), 'text/csv');
+  if (act==='report')return download('dodge-scout-cio-report.html', reportHtml(), 'text/html');
+  if (act) return;                                   // clicks on inputs / textareas
+  if (t.closest('textarea,input,button,label')) return;
+  const row = t.closest('tr.row');
+  if (row){ S.open = (S.open===row.dataset.id) ? null : row.dataset.id; render(); }
+});
+$('file').addEventListener('change', ev=>{
+  const f = ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { try { load(JSON.parse(r.result)); } catch(err){ alert('Could not read that file: ' + err.message); } };
+  r.readAsText(f);
+});
+
+function doMerge(){
+  const ids = [...S.sel]; if (ids.length < 2) return;
+  const group = S.patterns.filter(p=>ids.includes(p.id));
+  S.history.push(JSON.stringify(S.patterns));
+  const merged = mergeGroup(group);
+  S.patterns = S.patterns.filter(p=>!ids.includes(p.id)); S.patterns.push(merged);
+  S.sel.clear(); S.open = merged.id; render();
+}
+function undo(){
+  if (!S.history.length) return;
+  S.patterns = JSON.parse(S.history.pop()); S.sel.clear(); S.open = null; render();
+}
+
+/* ---------- exports ---------- */
+function download(name, text, type){
+  const url = URL.createObjectURL(new Blob([text], {type:type+';charset=utf-8'}));
+  const a = document.createElement('a'); a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 500);
+}
+function toCsv(){
+  const q = v => '"' + String(v).replace(/"/g,'""') + '"';
+  const head = ['pattern','included','mode','tickets_per_year','effort_hours','consistency','dev_share','risk','automatable_hours','dev_assist_hours','annual_savings_usd'];
+  const lines = [head.join(',')];
+  S.patterns.map(p=>({p,m:metrics(p,A)})).sort((a,b)=>b.m.total-a.m.total).forEach(({p,m})=>{
+    lines.push([q(p.name), p.approved, m.mode, p.tickets, Math.round(p.annual_hours), p.consistency, p.dev_share, p.risk,
+                Math.round(m.addr), Math.round(m.dev), Math.round(m.usd)].join(','));
+  });
+  return lines.join('\n');
+}
+function reportHtml(){
+  const T = totals(), W = waves(), cust = $('customer').value.trim() || 'Customer';
+  const rows = S.patterns.filter(p=>p.approved).map(p=>({p,m:metrics(p,A)})).filter(x=>x.m.mode!=='manual')
+                .sort((a,b)=>b.m.total-a.m.total);
+  const top = rows.slice(0,5);
+  const synth = S.meta.synthetic ? '<div class="warn">Based on SYNTHETIC demo tickets - illustrative only.</div>' : '';
+  const css = `body{font:14px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#14171f;max-width:860px;margin:30px auto;padding:0 24px}
+    h1{font-size:24px;margin:0}h2{font-size:15px;margin:26px 0 8px;border-bottom:1px solid #e4e7ec;padding-bottom:4px}h3{font-size:14px;margin:18px 0 4px}
+    .sub{color:#6b7280}.kp{display:flex;gap:12px;margin:16px 0}.kp div{flex:1;border:1px solid #e4e7ec;border-radius:8px;padding:10px}
+    .kp b{display:block;font-size:22px}.kp.hl div:nth-child(3){background:#eef2ff;border-color:#c7d2fe}
+    table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px;border-bottom:1px solid #e4e7ec}
+    td.n,th.n{text-align:right}.warn{background:#fef3c7;color:#92400e;padding:8px 12px;border-radius:6px;margin:12px 0;font-size:13px}
+    .btn{float:right}.small{font-size:12px;color:#6b7280}ul{margin:4px 0 8px;padding-left:20px}
+    @media print{.btn{display:none}body{margin:0}h2{break-after:avoid}.rb{break-inside:avoid}}`;
+  const waveHtml = W.map(w=>`<h3>${esc(w.title)} - ${fmt(w.hours)} h/yr (${usd(w.usd)})</h3><div class="small">${esc(w.desc)}</div>
+      <ul>${w.items.map(x=>`<li>${esc(x.p.name)} - ${fmt(x.m.total)} h</li>`).join('')||'<li>none</li>'}</ul>`).join('');
+  const appendix = rows.filter(x=>x.p.runbook).map(({p,m})=>{ const r=p.runbook; return `<div class="rb"><h3>${esc(p.name)} <span class="small">[${MODE_LABEL[m.mode]}]</span></h3>
+      <b>Symptoms</b><ul>${r.symptoms.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+      <b>Diagnosis</b><ul>${r.diagnosis_steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+      <b>Fix</b><ul>${r.fix_steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+      <div><b>Approval gate:</b> ${esc(r.approval_gate)}</div><div><b>Rollback:</b> ${esc(r.rollback)}</div>
+      <div><b>Success metric:</b> ${esc(r.success_metric)}</div></div>`; }).join('');
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Automation Opportunity Report - ${esc(cust)}</title><style>${css}</style></head><body>
+  <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+  <h1>Automation Opportunity Report</h1><div class="sub">${esc(cust)} &middot; ${new Date().toLocaleDateString('en-GB')} &middot; generated by Dodge Scout</div>${synth}
+  <div class="kp hl"><div><b>${fmt(T.eff)} h</b>yearly support effort analysed (${fmt(T.tk)} tickets)</div>
+    <div><b>${fmt(T.total)} h</b>addressable per year (${pct(T.share)})</div><div><b>${usd(T.usd)}</b>annual savings at ${usd(A.rate)}/h</div></div>
+  <h2>Top opportunities</h2><table><thead><tr><th>#</th><th>Incident pattern</th><th>Mode</th><th class="n">Tickets/yr</th><th class="n">Hours saved</th><th class="n">Savings</th></tr></thead><tbody>
+  ${top.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.p.name)}</td><td>${MODE_LABEL[x.m.mode]}</td><td class="n">${fmt(x.p.tickets)}</td><td class="n">${fmt(x.m.total)}</td><td class="n">${usd(x.m.usd)}</td></tr>`).join('')}
+  </tbody></table>
+  <h2>Suggested rollout</h2>${waveHtml}
+  <h2>Assumptions</h2><ul><li>Blended cost ${usd(A.rate)}/h; ${A.realisation}% of addressable work removed; AI dev acceleration ${A.devAccel}% on code-related work.</li>
+  <li>Risk haircut kept: low ${A.riskMult.low}, medium ${A.riskMult.medium}, high ${A.riskMult.high}. Self-heal requires fix consistency &ge; ${A.selfHealThr.toFixed(2)}.</li>
+  <li>All figures are derived from the ticket history provided (effort annualised) and should be validated with the customer's consultants before commitment.</li></ul>
+  <h2>Appendix - draft runbooks</h2><div class="small">Drafts for human review; every step must be validated before automation.</div>${appendix||'<p>No runbooks available.</p>'}
+  </body></html>`;
+}
+
+/* ---------- boot ---------- */
+if (EMBEDDED) load(EMBEDDED); else render();
+})();
+</script>
+</body>
+</html>

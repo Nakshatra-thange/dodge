@@ -1,9 +1,4 @@
-"""
-Group tickets into recurring incident patterns.
 
-Day 1 is fully offline: TF-IDF -> SVD -> KMeans, with k chosen by silhouette.
-(Day 2 swaps in LLM naming + runbook drafting on top of these clusters.)
-"""
 
 import numpy as np
 import pandas as pd

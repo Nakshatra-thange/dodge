@@ -65,7 +65,14 @@ def _offline(sub: pd.DataFrame, row: pd.Series) -> dict:
     codes = _tcodes(sub)
     mode = row["recommended_mode"]
     cur = row["avg_hours"]
-    target = {"self_heal": "< 0.25 h", "human_in_loop": "< 0.5 h"}.get(mode, "n/a")
+    if mode in ("self_heal", "human_in_loop"):
+        target = "< 0.25 h" if mode == "self_heal" else "< 0.5 h"
+        metric = f"Mean handling time {cur} h -> {target}; reopen rate < 2%; weekly auto-resolution share tracked."
+    elif mode == "needs_dev":
+        metric = (f"Mean handling time {cur} h; track reduction from AI-drafted diagnosis and WRICEF specs, "
+                  "and recurrence of this incident trending to zero once the fix ships.")
+    else:
+        metric = f"Mean handling time {cur} h; agent only assembles context - track time-to-context saved per ticket."
     return {
         "name": name,
         "symptoms": [_generalise(sub["short_description"].iloc[p]) for p in sym_pos],
@@ -73,7 +80,7 @@ def _offline(sub: pd.DataFrame, row: pd.Series) -> dict:
         "fix_steps": [_generalise(sub["resolution_notes"].iloc[p]) for p in fix_pos],
         "approval_gate": APPROVAL[mode],
         "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.",
-        "success_metric": f"Mean handling time {cur} h -> {target}; reopen rate < 2%; weekly auto-resolution share tracked.",
+        "success_metric": metric,
     }
 
 

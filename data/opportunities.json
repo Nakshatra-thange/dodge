@@ -294,7 +294,7 @@
       ],
       "approval_gate": "Agent gathers evidence and drafts a WRICEF / change request. A developer implements; transport follows normal change control.",
       "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.",
-      "success_metric": "Mean handling time 6.11 h -> n/a; reopen rate < 2%; weekly auto-resolution share tracked.",
+      "success_metric": "Mean handling time 6.11 h; track reduction from AI-drafted diagnosis and WRICEF specs, and recurrence of this incident trending to zero once the fix ships.",
       "source": "offline",
       "evidence_tickets": [
         "INC100009",
@@ -329,6 +329,190 @@
         "INC100022",
         "INC100031",
         "INC100034"
+      ]
+    },
+    "3": {
+      "name": "Job ZSD_DELIVERY_CREATE_NIGHT cancelled - memory dump overnight",
+      "symptoms": [
+        "Job ZSD_DELIVERY_CREATE_NIGHT cancelled - memory dump overnight",
+        "job z_mm_gr_recon_batch cancelled - memory dump overnight",
+        "SM37 job ZSD_DELIVERY_CREATE_NIGHT exceeded runtime, high memory consumption"
+      ],
+      "diagnosis_steps": [
+        "Check in SM37",
+        "Check in ST22"
+      ],
+      "fix_steps": [
+        "Restarted job ZSD_DELIVERY_CREATE_NIGHT with smaller variant and increased memory quota. Recommend code optimisation of custom report, root cause is inefficient select in custom code.",
+        "Restarted job Z_MM_GR_RECON_BATCH with smaller variant and increased memory quota. Recommend code optimisation of custom report, root cause is inefficient select in custom code."
+      ],
+      "approval_gate": "Agent gathers evidence and drafts a WRICEF / change request. A developer implements; transport follows normal change control.",
+      "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.",
+      "success_metric": "Mean handling time 3.9 h; track reduction from AI-drafted diagnosis and WRICEF specs, and recurrence of this incident trending to zero once the fix ships.",
+      "source": "offline",
+      "evidence_tickets": [
+        "INC100017",
+        "INC100025",
+        "INC100038",
+        "INC100050",
+        "INC100067"
+      ]
+    },
+    "10": {
+      "name": "unlock sap account <user>",
+      "symptoms": [
+        "unlock sap account <user>",
+        "User <user> locked out of SAP",
+        "Password reset request for <user>"
+      ],
+      "diagnosis_steps": [
+        "Check in SU01"
+      ],
+      "fix_steps": [
+        "Verified user identity, unlocked <user> in SU01 and set initial password. User must change at next logon.",
+        "Account <user> unlocked via SU01, password reset, user informed."
+      ],
+      "approval_gate": "No approval needed for the fix itself. Agent acts, logs every action, and a human reviews the daily digest.",
+      "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.",
+      "success_metric": "Mean handling time 0.27 h -> < 0.25 h; reopen rate < 2%; weekly auto-resolution share tracked.",
+      "source": "offline",
+      "evidence_tickets": [
+        "INC100002",
+        "INC100008",
+        "INC100018",
+        "INC100019",
+        "INC100026"
+      ]
+    },
+    "6": {
+      "name": "Order <id> blocked, no price found",
+      "symptoms": [
+        "Order <id> blocked, no price found",
+        "Pricing error in sales order <id> - condition K007 missing",
+        "Pricing error in sales order <id> - condition PR00 missing"
+      ],
+      "diagnosis_steps": [
+        "Check in VK11",
+        "Check in VK12"
+      ],
+      "fix_steps": [
+        "No valid condition record for K007 / material <id>. Created record in VK11 after sales approval, repriced order <id>.",
+        "No valid condition record for MWST / material <id>. Created record in VK11 after sales approval, repriced order <id>."
+      ],
+      "approval_gate": "Agent prepares the fix and a named approver (line manager / functional owner) must approve before it is applied.",
+      "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.",
+      "success_metric": "Mean handling time 1.6 h -> < 0.5 h; reopen rate < 2%; weekly auto-resolution share tracked.",
+      "source": "offline",
+      "evidence_tickets": [
+        "INC100029",
+        "INC100049",
+        "INC100052",
+        "INC100053",
+        "INC100056"
+      ]
+    },
+    "5": {
+      "name": "transport <id> import failed with rc 8",
+      "symptoms": [
+        "transport <id> import failed with rc 8",
+        "Transport <id> import failed with RC 12",
+        "STMS import error for request <id>"
+      ],
+      "diagnosis_steps": [
+        "Check in STMS"
+      ],
+      "fix_steps": [
+        "Missing prerequisite transport imported first, then <id> re-imported successfully.",
+        "Escalated to developer to correct syntax error in <id>."
+      ],
+      "approval_gate": "Agent gathers evidence and drafts a WRICEF / change request. A developer implements; transport follows normal change control.",
+      "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.",
+      "success_metric": "Mean handling time 2.57 h; track reduction from AI-drafted diagnosis and WRICEF specs, and recurrence of this incident trending to zero once the fix ships.",
+      "source": "offline",
+      "evidence_tickets": [
+        "INC100005",
+        "INC100024",
+        "INC100032",
+        "INC100037",
+        "INC100039"
+      ]
+    },
+    "9": {
+      "name": "FI posting blocked for company code <id>",
+      "symptoms": [
+        "FI posting blocked for company code <id>",
+        "Cannot post document - posting period 11/<id> closed",
+        "FI posting blocked for company code US02"
+      ],
+      "diagnosis_steps": [
+        "Check in OB52"
+      ],
+      "fix_steps": [
+        "Opened posting period 11/<id> temporarily in OB52 after controller approval, document posted, period closed again.",
+        "Opened posting period 10/<id> temporarily in OB52 after controller approval, document posted, period closed again."
+      ],
+      "approval_gate": "Agent prepares the fix and a named approver (line manager / functional owner) must approve before it is applied.",
+      "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.",
+      "success_metric": "Mean handling time 1.95 h -> < 0.5 h; reopen rate < 2%; weekly auto-resolution share tracked.",
+      "source": "offline",
+      "evidence_tickets": [
+        "INC100041",
+        "INC100072",
+        "INC100086",
+        "INC100138",
+        "INC100146"
+      ]
+    },
+    "0": {
+      "name": "Enhancement request: add field to delivery report",
+      "symptoms": [
+        "Enhancement request: add field to delivery report",
+        "Change request - new validation in order entry for <partner>",
+        "Request to modify custom report for IN03"
+      ],
+      "diagnosis_steps": [
+        "Collect logs and similar past tickets"
+      ],
+      "fix_steps": [
+        "Implemented via BAdI enhancement, regression tested, transport <id>.",
+        "Spec reviewed with business, development effort estimated, work scheduled for next release."
+      ],
+      "approval_gate": "Agent gathers evidence and drafts a WRICEF / change request. A developer implements; transport follows normal change control.",
+      "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.",
+      "success_metric": "Mean handling time 10.72 h; track reduction from AI-drafted diagnosis and WRICEF specs, and recurrence of this incident trending to zero once the fix ships.",
+      "source": "offline",
+      "evidence_tickets": [
+        "INC100023",
+        "INC100063",
+        "INC100073",
+        "INC100129",
+        "INC100143"
+      ]
+    },
+    "11": {
+      "name": "Please check",
+      "symptoms": [
+        "Please check",
+        "Issue with transaction",
+        "Need info on report"
+      ],
+      "diagnosis_steps": [
+        "Collect logs and similar past tickets"
+      ],
+      "fix_steps": [
+        "Could not reproduce, closed after no response.",
+        "Checked with user, no issue found."
+      ],
+      "approval_gate": "Keep manual. Agent only assembles context (similar tickets, logs) for the human resolver.",
+      "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.",
+      "success_metric": "Mean handling time 0.52 h; agent only assembles context - track time-to-context saved per ticket.",
+      "source": "offline",
+      "evidence_tickets": [
+        "INC100010",
+        "INC100021",
+        "INC100028",
+        "INC100042",
+        "INC100048"
       ]
     }
   },

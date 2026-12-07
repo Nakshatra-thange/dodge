@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dodge Scout - Automation Opportunity Scanner</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#14171f;--mute:#6b7280;--line:#e4e7ec;--brand:#4f46e5;
+  --green:#047857;--greenbg:#d1fae5;--blue:#1d4ed8;--bluebg:#dbeafe;--amber:#b45309;--amberbg:#fef3c7;
+  --gray:#4b5563;--graybg:#e5e7eb;--red:#b91c1c;--redbg:#fee2e2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:#111827;color:#fff;padding:14px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.2px}
+header .sub{color:#9ca3af;font-size:12px}
+header .spacer{flex:1}
+header input[type=text]{background:#1f2937;border:1px solid #374151;color:#fff;border-radius:6px;padding:6px 8px;width:190px}
+main{max-width:1440px;margin:0 auto;padding:20px 24px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.card h2{font-size:14px;margin:0 0 10px;font-weight:650}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi .v{font-size:24px;font-weight:700;letter-spacing:-.3px}
+.kpi .l{color:var(--mute);font-size:12px;margin-top:2px}
+.kpi.hl{background:#eef2ff;border-color:#c7d2fe}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 24px}
+.controls label{display:block;font-size:12px;color:var(--mute)}
+.controls label b{color:var(--ink);font-weight:650}
+.controls input[type=range]{width:100%}
+.controls input[type=number]{width:70px}
+.risk{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mute)}
+button,.btn{font:inherit;border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 12px;cursor:pointer}
+button:hover,.btn:hover{background:#f3f4f6}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover{background:#4338ca}
+button:disabled{opacity:.45;cursor:not-allowed}
+header button,header .btn{background:#1f2937;border-color:#374151;color:#fff}
+header button:hover,header .btn:hover{background:#374151}
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.toolbar .spacer{flex:1}
+table{width:100%;border-collapse:collapse}
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--mute);text-align:left;padding:8px 5px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 5px;border-bottom:1px solid var(--line);vertical-align:middle}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.row{cursor:pointer}
+tr.row:hover td{background:#fafafa}
+tr.off td{opacity:.45}
+tr.detail td{background:#fafbff;padding:16px;cursor:default}
+input.name{border:1px solid transparent;background:transparent;font:inherit;font-weight:600;width:100%;min-width:180px;padding:3px 4px;border-radius:5px}
+input.name:hover,input.name:focus{border-color:var(--line);background:#fff;outline:none}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-self_heal{background:var(--greenbg);color:var(--green)}
+.b-human_in_loop{background:var(--bluebg);color:var(--blue)}
+.b-needs_dev{background:var(--amberbg);color:var(--amber)}
+.b-manual{background:var(--graybg);color:var(--gray)}
+.r-low{background:var(--greenbg);color:var(--green)}
+.r-medium{background:var(--amberbg);color:var(--amber)}
+.r-high{background:var(--redbg);color:var(--red)}
+.bar{display:inline-block;width:34px;height:6px;background:var(--graybg);border-radius:3px;vertical-align:middle;margin-right:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand)}
+.mute{color:var(--mute)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.detail ul{margin:6px 0 0;padding-left:18px}
+.detail li{margin-bottom:6px}
+.detail textarea{width:100%;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:6px;resize:vertical}
+.detail label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--mute);margin-top:8px}
+.waves{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.wave{border:1px solid var(--line);border-radius:10px;padding:12px}
+.wave h3{margin:0 0 2px;font-size:13px}
+.wave .big{font-size:20px;font-weight:700}
+.wave ul{margin:8px 0 0;padding-left:18px;font-size:13px}
+.empty{padding:60px 20px;text-align:center;color:var(--mute)}
+details{font-size:13px;color:var(--mute)}
+details summary{cursor:pointer;color:var(--ink);font-weight:600}
+code{background:#eef0f3;padding:1px 5px;border-radius:4px;font-size:12px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.controls{grid-template-columns:1fr 1fr}.waves,.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Dodge Scout</h1>
+    <div class="sub">Automation Opportunity Scanner &middot; run it on a prospect's ticket export, see the ROI in one meeting</div>
+  </div>
+  <span id="synthBadge" class="badge b-needs_dev" style="display:none">SYNTHETIC DEMO DATA</span>
+  <div class="spacer"></div>
+  <input type="text" id="customer" value="Sample Customer" aria-label="Customer name" placeholder="Customer name">
+  <label class="btn" for="file">Load opportunities.json</label>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</header>
+
+<main id="app"></main>
+
+<script>
+(function(){
+'use strict';
+const EMBEDDED = {"patterns": [{"pattern": 2, "tickets": 314, "annual_hours": 474.8, "avg_hours": 1.51, "consistency": 0.91, "dev_share": 0.0, "risk": "low", "addressable_hours": 430.9, "annual_savings_usd": 17238, "sap_signal": 1.0, "recommended_mode": "self_heal", "terms": "idoc, 51, status, status 51, bd87", "rank": 1, "name": "IDoc <id> stuck in status 51"}, {"pattern": 4, "tickets": 126, "annual_hours": 166.5, "avg_hours": 1.32, "consistency": 0.83, "dev_share": 0.0, "risk": "low", "addressable_hours": 138.7, "annual_savings_usd": 5549, "sap_signal": 1.0, "recommended_mode": "self_heal", "terms": "output, condition record, record, condition, delivery", "rank": 2, "name": "Output not triggered for order <id>"}, {"pattern": 7, "tickets": 144, "annual_hours": 148.9, "avg_hours": 1.03, "consistency": 0.84, "dev_share": 0.0, "risk": "low", "addressable_hours": 125.1, "annual_savings_usd": 5005, "sap_signal": 0.94, "recommended_mode": "self_heal", "terms": "partner profile, 56, partner, profile, status 56", "rank": 3, "name": "idoc <id> status 56 - partner profile missing"}, {"pattern": 1, "tickets": 92, "annual_hours": 563.5, "avg_hours": 6.11, "consistency": 0.57, "dev_share": 0.21, "risk": "high", "addressable_hours": 101.1, "annual_savings_usd": 4044, "sap_signal": 0.76, "recommended_mode": "needs_dev", "terms": "planned, mrp, planned orders, orders, md04", "rank": 4, "name": "MRP not creating planned orders for material <id>"}, {"pattern": 8, "tickets": 187, "annual_hours": 145.1, "avg_hours": 0.77, "consistency": 0.87, "dev_share": 0.0, "risk": "medium", "addressable_hours": 94.9, "annual_savings_usd": 3796, "sap_signal": 0.96, "recommended_mode": "human_in_loop", "terms": "authorization, role, su53, access, role zobject", "rank": 5, "name": "No authorization error SU53 <user>"}, {"pattern": 3, "tickets": 89, "annual_hours": 348.2, "avg_hours": 3.9, "consistency": 0.62, "dev_share": 0.62, "risk": "medium", "addressable_hours": 61.7, "annual_savings_usd": 2466, "sap_signal": 0.65, "recommended_mode": "needs_dev", "terms": "job, job zobject, memory, zobject, overnight", "rank": 6, "name": "Job ZSD_DELIVERY_CREATE_NIGHT cancelled - memory dump overnight"}, {"pattern": 10, "tickets": 217, "annual_hours": 59.2, "avg_hours": 0.27, "consistency": 0.99, "dev_share": 0.0, "risk": "low", "addressable_hours": 58.3, "annual_savings_usd": 2334, "sap_signal": 1.0, "recommended_mode": "self_heal", "terms": "password, user, reset, password reset, sap", "rank": 7, "name": "unlock sap account <user>"}, {"pattern": 6, "tickets": 96, "annual_hours": 153.9, "avg_hours": 1.6, "consistency": 0.85, "dev_share": 0.0, "risk": "high", "addressable_hours": 52.6, "annual_savings_usd": 2104, "sap_signal": 0.85, "recommended_mode": "human_in_loop", "terms": "sales, condition, order, price, record", "rank": 8, "name": "Order <id> blocked, no price found"}, {"pattern": 5, "tickets": 62, "annual_hours": 159.7, "avg_hours": 2.57, "consistency": 0.56, "dev_share": 0.26, "risk": "high", "addressable_hours": 26.8, "annual_savings_usd": 1070, "sap_signal": 0.79, "recommended_mode": "needs_dev", "terms": "import, transport, import failed, stms, request", "rank": 9, "name": "transport <id> import failed with rc 8"}, {"pattern": 9, "tickets": 41, "annual_hours": 80.0, "avg_hours": 1.95, "consistency": 0.83, "dev_share": 0.0, "risk": "high", "addressable_hours": 26.5, "annual_savings_usd": 1061, "sap_signal": 0.54, "recommended_mode": "human_in_loop", "terms": "period, posting period, posting, closed, company code", "rank": 10, "name": "FI posting blocked for company code <id>"}, {"pattern": 0, "tickets": 66, "annual_hours": 709.7, "avg_hours": 10.72, "consistency": 0.8, "dev_share": 1.0, "risk": "high", "addressable_hours": 0.0, "annual_savings_usd": 0, "sap_signal": 0.0, "recommended_mode": "needs_dev", "terms": "report, business, delivery report, field, enhancement", "rank": 11, "name": "Enhancement request: add field to delivery report"}, {"pattern": 11, "tickets": 66, "annual_hours": 34.6, "avg_hours": 0.52, "consistency": 0.74, "dev_share": 0.0, "risk": "low", "addressable_hours": 0.0, "annual_savings_usd": 0, "sap_signal": 0.0, "recommended_mode": "manual", "terms": "closed, slow, need, issue, checked user", "rank": 12, "name": "Please check"}], "runbooks": {"2": {"name": "IDoc <id> stuck in status 51", "symptoms": ["IDoc <id> stuck in status 51", "IDoc error 51 for partner <partner>", "Inbound SHPMNT IDoc failed - status 51 application document not posted"], "diagnosis_steps": ["Check in BD87", "Check in MM01", "Check in WE02"], "fix_steps": ["Checked IDoc <id> in BD87. Error was material <id> missing in plant <id>. Extended material view via MM01 and reprocessed IDoc with BD87. Status now 53.", "Root cause: master data missing for material <id> plant <id>. Corrected data and reprocessed in BD87, IDoc posted successfully (status 53)."], "approval_gate": "No approval needed for the fix itself. Agent acts, logs every action, and a human reviews the daily digest.", "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.", "success_metric": "Mean handling time 1.51 h -> < 0.25 h; reopen rate < 2%; weekly auto-resolution share tracked.", "source": "offline", "evidence_tickets": ["INC100001", "INC100007", "INC100013", "INC100015", "INC100020"]}, "4": {"name": "Output not triggered for order <id>", "symptoms": ["Output not triggered for order <id>", "Delivery note output ZINV not generated for delivery <id>", "Delivery note output BA00 not generated for delivery <id>"], "diagnosis_steps": ["Check in NACE", "Check in VL02N"], "fix_steps": ["Condition record for output type RD00 missing for partner <partner>. Created condition record via NACE and reprocessed output for delivery <id>.", "Condition record for output type BA00 missing for partner <partner>. Created condition record via NACE and reprocessed output for delivery <id>."], "approval_gate": "No approval needed for the fix itself. Agent acts, logs every action, and a human reviews the daily digest.", "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.", "success_metric": "Mean handling time 1.32 h -> < 0.25 h; reopen rate < 2%; weekly auto-resolution share tracked.", "source": "offline", "evidence_tickets": ["INC100014", "INC100043", "INC100071", "INC100084", "INC100094"]}, "7": {"name": "idoc <id> status 56 - partner profile missing", "symptoms": ["idoc <id> status 56 - partner profile missing", "IDoc with errors added (56) from <partner>", "idoc with errors added (56) from walmart_us"], "diagnosis_steps": ["Check in BD87", "Check in WE20", "Check in WE05"], "fix_steps": ["Partner profile for <partner> missing in WE20 for inbound DESADV. Maintained inbound parameters, reprocessed IDoc <id> via BD87.", "Partner profile for <partner> missing in WE20 for inbound ORDERS. Maintained inbound parameters, reprocessed IDoc <id> via BD87."], "approval_gate": "No approval needed for the fix itself. Agent acts, logs every action, and a human reviews the daily digest.", "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.", "success_metric": "Mean handling time 1.03 h -> < 0.25 h; reopen rate < 2%; weekly auto-resolution share tracked.", "source": "offline", "evidence_tickets": ["INC100000", "INC100003", "INC100004", "INC100011", "INC100016"]}, "1": {"name": "MRP not creating planned orders for material <id>", "symptoms": ["MRP not creating planned orders for material <id>", "Planned orders missing in MD04 for <id>", "MRP run result wrong for plant <id>"], "diagnosis_steps": ["Check in MD04", "Check in MM02"], "fix_steps": ["Changed lot sizing procedure in MM02, monitoring.", "Reran MRP for plant <id> after correcting MRP type, issue recurs for other materials."], "approval_gate": "Agent gathers evidence and drafts a WRICEF / change request. A developer implements; transport follows normal change control.", "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.", "success_metric": "Mean handling time 6.11 h; track reduction from AI-drafted diagnosis and WRICEF specs, and recurrence of this incident trending to zero once the fix ships.", "source": "offline", "evidence_tickets": ["INC100009", "INC100040", "INC100046", "INC100058", "INC100061"]}, "8": {"name": "No authorization error SU53 <user>", "symptoms": ["No authorization error SU53 <user>", "User <user> not authorised to execute transaction", "Missing authorization object V_VBAK_VKO for <user>"], "diagnosis_steps": ["Check in SU53", "Check in PFCG"], "fix_steps": ["Reviewed SU53 for <user>, missing M_BEST_EKG. Added to role Z_WM_OPERATOR in PFCG after manager approval, regenerated profile. User confirmed access.", "Reviewed SU53 for <user>, missing S_TCODE. Added to role Z_WM_OPERATOR in PFCG after manager approval, regenerated profile. User confirmed access."], "approval_gate": "Agent prepares the fix and a named approver (line manager / functional owner) must approve before it is applied.", "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.", "success_metric": "Mean handling time 0.77 h -> < 0.5 h; reopen rate < 2%; weekly auto-resolution share tracked.", "source": "offline", "evidence_tickets": ["INC100006", "INC100012", "INC100022", "INC100031", "INC100034"]}, "3": {"name": "Job ZSD_DELIVERY_CREATE_NIGHT cancelled - memory dump overnight", "symptoms": ["Job ZSD_DELIVERY_CREATE_NIGHT cancelled - memory dump overnight", "job z_mm_gr_recon_batch cancelled - memory dump overnight", "SM37 job ZSD_DELIVERY_CREATE_NIGHT exceeded runtime, high memory consumption"], "diagnosis_steps": ["Check in SM37", "Check in ST22"], "fix_steps": ["Restarted job ZSD_DELIVERY_CREATE_NIGHT with smaller variant and increased memory quota. Recommend code optimisation of custom report, root cause is inefficient select in custom code.", "Restarted job Z_MM_GR_RECON_BATCH with smaller variant and increased memory quota. Recommend code optimisation of custom report, root cause is inefficient select in custom code."], "approval_gate": "Agent gathers evidence and drafts a WRICEF / change request. A developer implements; transport follows normal change control.", "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.", "success_metric": "Mean handling time 3.9 h; track reduction from AI-drafted diagnosis and WRICEF specs, and recurrence of this incident trending to zero once the fix ships.", "source": "offline", "evidence_tickets": ["INC100017", "INC100025", "INC100038", "INC100050", "INC100067"]}, "10": {"name": "unlock sap account <user>", "symptoms": ["unlock sap account <user>", "User <user> locked out of SAP", "Password reset request for <user>"], "diagnosis_steps": ["Check in SU01"], "fix_steps": ["Verified user identity, unlocked <user> in SU01 and set initial password. User must change at next logon.", "Account <user> unlocked via SU01, password reset, user informed."], "approval_gate": "No approval needed for the fix itself. Agent acts, logs every action, and a human reviews the daily digest.", "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.", "success_metric": "Mean handling time 0.27 h -> < 0.25 h; reopen rate < 2%; weekly auto-resolution share tracked.", "source": "offline", "evidence_tickets": ["INC100002", "INC100008", "INC100018", "INC100019", "INC100026"]}, "6": {"name": "Order <id> blocked, no price found", "symptoms": ["Order <id> blocked, no price found", "Pricing error in sales order <id> - condition K007 missing", "Pricing error in sales order <id> - condition PR00 missing"], "diagnosis_steps": ["Check in VK11", "Check in VK12"], "fix_steps": ["No valid condition record for K007 / material <id>. Created record in VK11 after sales approval, repriced order <id>.", "No valid condition record for MWST / material <id>. Created record in VK11 after sales approval, repriced order <id>."], "approval_gate": "Agent prepares the fix and a named approver (line manager / functional owner) must approve before it is applied.", "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.", "success_metric": "Mean handling time 1.6 h -> < 0.5 h; reopen rate < 2%; weekly auto-resolution share tracked.", "source": "offline", "evidence_tickets": ["INC100029", "INC100049", "INC100052", "INC100053", "INC100056"]}, "5": {"name": "transport <id> import failed with rc 8", "symptoms": ["transport <id> import failed with rc 8", "Transport <id> import failed with RC 12", "STMS import error for request <id>"], "diagnosis_steps": ["Check in STMS"], "fix_steps": ["Missing prerequisite transport imported first, then <id> re-imported successfully.", "Escalated to developer to correct syntax error in <id>."], "approval_gate": "Agent gathers evidence and drafts a WRICEF / change request. A developer implements; transport follows normal change control.", "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.", "success_metric": "Mean handling time 2.57 h; track reduction from AI-drafted diagnosis and WRICEF specs, and recurrence of this incident trending to zero once the fix ships.", "source": "offline", "evidence_tickets": ["INC100005", "INC100024", "INC100032", "INC100037", "INC100039"]}, "9": {"name": "FI posting blocked for company code <id>", "symptoms": ["FI posting blocked for company code <id>", "Cannot post document - posting period 11/<id> closed", "FI posting blocked for company code US02"], "diagnosis_steps": ["Check in OB52"], "fix_steps": ["Opened posting period 11/<id> temporarily in OB52 after controller approval, document posted, period closed again.", "Opened posting period 10/<id> temporarily in OB52 after controller approval, document posted, period closed again."], "approval_gate": "Agent prepares the fix and a named approver (line manager / functional owner) must approve before it is applied.", "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.", "success_metric": "Mean handling time 1.95 h -> < 0.5 h; reopen rate < 2%; weekly auto-resolution share tracked.", "source": "offline", "evidence_tickets": ["INC100041", "INC100072", "INC100086", "INC100138", "INC100146"]}, "0": {"name": "Enhancement request: add field to delivery report", "symptoms": ["Enhancement request: add field to delivery report", "Change request - new validation in order entry for <partner>", "Request to modify custom report for IN03"], "diagnosis_steps": ["Collect logs and similar past tickets"], "fix_steps": ["Implemented via BAdI enhancement, regression tested, transport <id>.", "Spec reviewed with business, development effort estimated, work scheduled for next release."], "approval_gate": "Agent gathers evidence and drafts a WRICEF / change request. A developer implements; transport follows normal change control.", "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.", "success_metric": "Mean handling time 10.72 h; track reduction from AI-drafted diagnosis and WRICEF specs, and recurrence of this incident trending to zero once the fix ships.", "source": "offline", "evidence_tickets": ["INC100023", "INC100063", "INC100073", "INC100129", "INC100143"]}, "11": {"name": "Please check", "symptoms": ["Please check", "Issue with transaction", "Need info on report"], "diagnosis_steps": ["Collect logs and similar past tickets"], "fix_steps": ["Could not reproduce, closed after no response.", "Checked with user, no issue found."], "approval_gate": "Keep manual. Agent only assembles context (similar tickets, logs) for the human resolver.", "rollback": "Record before-values for every changed object; revert from the audit log if the user reports regression.", "success_metric": "Mean handling time 0.52 h; agent only assembles context - track time-to-context saved per ticket.", "source": "offline", "evidence_tickets": ["INC100010", "INC100021", "INC100028", "INC100042", "INC100048"]}}, "merge_log": [{"cluster_a": "1", "cluster_b": "6", "similarity": 0.541}, {"cluster_a": "2", "cluster_b": "10", "similarity": 0.565}, {"cluster_a": "3", "cluster_b": "12", "similarity": 0.635}, {"cluster_a": "4", "cluster_b": "14", "similarity": 0.608}], "samples": {"0": [{"id": "INC100927", "issue": "Enhancement request: add field to delivery report pls check asap", "fix": "Implemented via BAdI enhancement, regression tested, transport DEVK913904."}, {"id": "INC100547", "issue": "Enhancement request: add field to delivery report", "fix": "Implemented via BAdI enhancement, regression tested, transport DEVK984993."}, {"id": "INC100549", "issue": "Enhancement request: add field to delivery report", "fix": "Implemented via BAdI enhancement, regression tested, transport DEVK975828."}, {"id": "INC101185", "issue": "Request to modify custom report for IN03 pls check asap", "fix": "Spec reviewed with business, development effort estimated, work scheduled for next release."}], "1": [{"id": "INC100046", "issue": "Planned orders missing in MD04 for 4318855", "fix": "Reran MRP for plant US02 after correcting MRP type, issue recurs for other materials."}, {"id": "INC100576", "issue": "MRP run result wrong for plant IN03", "fix": "Reran MRP for plant IN03 after correcting MRP type, issue recurs for other materials."}, {"id": "INC100402", "issue": "URGENT: Planned orders missing in MD04 for 2426162", "fix": "Changed lot sizing procedure in MM02, monitoring."}, {"id": "INC100257", "issue": "MRP run result wrong for plant UK01", "fix": "Reran MRP for plant UK01 after correcting MRP type, issue recurs for other materials."}], "2": [{"id": "INC100311", "issue": "Inbound SHPMNT IDoc failed - status 51 application document not posted", "fix": "Checked IDoc 5768551531046123 in BD87. Error was material 1308234 missing in plant IN03. Extended material view via MM01 and reprocessed IDoc with BD87. Status now 53."}, {"id": "INC101497", "issue": "IDoc 3986421278553824 stuck in status 51", "fix": "Checked IDoc 3986421278553824 in BD87. Error was material 7695337 missing in plant IN03. Extended material view via MM01 and reprocessed IDoc with BD87. Status now 53."}, {"id": "INC100678", "issue": "Inbound SHPMNT IDoc failed - status 51 application document not posted", "fix": "Reprocessed IDoc 2270040205997572 via WE19 after manual correction of segment data."}, {"id": "INC100704", "issue": "Inbound ORDERS IDoc failed - status 51 application document not posted", "fix": "Root cause: master data missing for material 5580646 plant 1000. Corrected data and reprocessed in BD87, IDoc posted successfully (status 53)."}], "3": [{"id": "INC100038", "issue": "Background job Z_MM_GR_RECON_BATCH running 325 minutes", "fix": "Restarted job Z_MM_GR_RECON_BATCH with smaller variant and increased memory quota. Recommend code optimisation of custom report, root cause is inefficient select in custom code."}, {"id": "INC100274", "issue": "Job ZSD_DELIVERY_CREATE_NIGHT cancelled - memory dump overnight", "fix": "Rescheduled job ZSD_DELIVERY_CREATE_NIGHT outside peak window. Issue to be analysed by developer."}, {"id": "INC100877", "issue": "Background job ZSD_DELIVERY_CREATE_NIGHT running 393 minutes", "fix": "Restarted job ZSD_DELIVERY_CREATE_NIGHT with smaller variant and increased memory quota. Recommend code optimisation of custom report, root cause is inefficient select in custom code."}, {"id": "INC100714", "issue": "SM37 job ZSD_ORDER_BLOCK_RELEASE exceeded runtime, high memory consumption", "fix": "Restarted job ZSD_ORDER_BLOCK_RELEASE with smaller variant and increased memory quota. Recommend code optimisation of custom report, root cause is inefficient select in custom code."}], "4": [{"id": "INC100130", "issue": "Output not triggered for order 4592533595", "fix": "Condition record for output type BA00 missing for partner WALMART_US. Created condition record via NACE and reprocessed output for delivery 8042301683."}, {"id": "INC100563", "issue": "Delivery note output BA00 not generated for delivery 8069830209", "fix": "Condition record for output type BA00 missing for partner METRO_DE. Created condition record via NACE and reprocessed output for delivery 8069830209."}, {"id": "INC100456", "issue": "URGENT: Delivery note output ZINV not generated for delivery 8065304811", "fix": "Maintained output condition record (ZINV) for RELIANCE_IN in NACE, repeated output processing, document sent."}, {"id": "INC100284", "issue": "Output not triggered for order 4572974683", "fix": "Maintained output condition record (ZINV) for METRO_DE in NACE, repeated output processing, document sent."}], "5": [{"id": "INC100792", "issue": "STMS import error for request DEVK983389", "fix": "Escalated to developer to correct syntax error in DEVK983389."}, {"id": "INC100812", "issue": "Transport DEVK964511 import failed with RC 12", "fix": "Escalated to developer to correct syntax error in DEVK964511."}, {"id": "INC100825", "issue": "STMS import error for request DEVK972270", "fix": "Re-imported DEVK972270 with ignore-version option after basis approval."}, {"id": "INC101228", "issue": "transport devk914840 import failed with rc 8", "fix": "Missing prerequisite transport imported first, then DEVK914840 re-imported successfully."}], "6": [{"id": "INC100442", "issue": "pricing error in sales order 4549571601 - condition mwst missing", "fix": "No valid condition record for MWST / material 9316519. Created record in VK11 after sales approval, repriced order 4549571601."}, {"id": "INC101294", "issue": "Pricing error in sales order 4513165537 - condition PR00 missing", "fix": "No valid condition record for PR00 / material 2251483. Created record in VK11 after sales approval, repriced order 4513165537."}, {"id": "INC100052", "issue": "Order 4578299645 blocked, no price found", "fix": "No valid condition record for MWST / material 5089126. Created record in VK11 after sales approval, repriced order 4578299645."}, {"id": "INC100911", "issue": "Pricing error in sales order 4555112093 - condition K007 missing", "fix": "No valid condition record for K007 / material 2688791. Created record in VK11 after sales approval, repriced order 4555112093."}], "7": [{"id": "INC100047", "issue": "IDoc with errors added (56) from METRO_DE", "fix": "Partner profile for METRO_DE missing in WE20 for inbound INVOIC. Maintained inbound parameters, reprocessed IDoc 4891368744269820 via BD87."}, {"id": "INC100943", "issue": "IDoc 5476909100800884 status 56 - partner profile missing", "fix": "Partner profile copied from test client and IDoc reprocessed."}, {"id": "INC100981", "issue": "IDoc with errors added (56) from RELIANCE_IN", "fix": "Added inbound partner profile (WE20) for RELIANCE_IN message type ORDERS, reprocessed IDocs in BD87, status 53."}, {"id": "INC100223", "issue": "IDoc 2573576430614009 status 56 - partner profile missing", "fix": "Partner profile for COSTCO_US missing in WE20 for inbound INVOIC. Maintained inbound parameters, reprocessed IDoc 2573576430614009 via BD87."}], "8": [{"id": "INC100838", "issue": "Missing authorisation object S_TCODE for jchen30", "fix": "Authorization S_TCODE added to role Z_WM_OPERATOR (PFCG), approval from line manager attached, user tested OK."}, {"id": "INC100400", "issue": "Missing authorization object V_VBAK_VKO for lfischer15", "fix": "Reviewed SU53 for lfischer15, missing V_VBAK_VKO. Added to role Z_SD_CLERK in PFCG after manager approval, regenerated profile. User confirmed access."}, {"id": "INC101292", "issue": "No authorization error SU53 tmuller9", "fix": "Authorization S_TCODE added to role Z_MM_BUYER (PFCG), approval from line manager attached, user tested OK."}, {"id": "INC100500", "issue": "Missing authorization object M_BEST_EKG for mlopez27", "fix": "Authorization M_BEST_EKG added to role Z_SD_MANAGER (PFCG), approval from line manager attached, user tested OK."}], "9": [{"id": "INC100969", "issue": "FI posting blocked for company code IN03", "fix": "Posted document to current period instead, per controller."}, {"id": "INC101367", "issue": "Cannot post document - posting period 11/2026 closed", "fix": "Controller declined to reopen period, correction booked next month."}, {"id": "INC101074", "issue": "FI posting blocked for company code US02", "fix": "Opened posting period 09/2026 temporarily in OB52 after controller approval, document posted, period closed again."}, {"id": "INC100146", "issue": "URGENT: FI posting blocked for company code 1010", "fix": "Opened posting period 12/2026 temporarily in OB52 after controller approval, document posted, period closed again."}], "10": [{"id": "INC101410", "issue": "Unlock SAP account lfischer96", "fix": "Verified user identity, unlocked lfischer96 in SU01 and set initial password. User must change at next logon."}, {"id": "INC100328", "issue": "Password reset request for spatel33", "fix": "Account spatel33 unlocked via SU01, password reset, user informed."}, {"id": "INC101089", "issue": "Password reset request for nbrown78", "fix": "Verified user identity, unlocked nbrown78 in SU01 and set initial password. User must change at next logon."}, {"id": "INC101168", "issue": "Unlock SAP account spatel13", "fix": "Account spatel13 unlocked via SU01, password reset, user informed."}], "11": [{"id": "INC101106", "issue": "Need info on report", "fix": "Could not reproduce, closed after no response."}, {"id": "INC100628", "issue": "System slow", "fix": "Could not reproduce, closed after no response."}, {"id": "INC100655", "issue": "System slow", "fix": "Could not reproduce, closed after no response."}, {"id": "INC101267", "issue": "Issue with transaction", "fix": "Could not reproduce, closed after no response."}]}, "meta": {"synthetic": true}};
+
+const RISK_ORDER = {low:0, medium:1, high:2};
+const MODE_LABEL = {self_heal:'Self-heal', human_in_loop:'Human-in-the-loop', needs_dev:'Needs dev', manual:'Keep manual'};
+const RB_ARRAYS = [['symptoms','Symptoms (one per line)'],['diagnosis_steps','Diagnosis steps'],['fix_steps','Fix steps']];
+const RB_TEXTS = [['approval_gate','Approval gate'],['rollback','Rollback'],['success_metric','Success metric']];
+
+const defaults = () => ({rate:40, realisation:100, selfHealThr:0.6, devAccel:30,
+                         riskMult:{low:1, medium:0.75, high:0.4}});
+let A = defaults();
+let S = {patterns:[], sel:new Set(), open:null, history:[], meta:{}};
+
+/* ---------- pure logic (mirrors scout/roi.py) ---------- */
+function classify(p, a){
+  if (p.dev_share >= 0.2) return 'needs_dev';
+  if (p.sap_signal < 0.15) return 'manual';
+  if (p.consistency >= a.selfHealThr && p.risk === 'low') return 'self_heal';
+  if (p.consistency >= 0.4) return 'human_in_loop';
+  return 'manual';
+}
+function metrics(p, a){
+  const signalOk = p.sap_signal >= 0.15 ? 1 : 0;
+  const addr = p.annual_hours * p.consistency * (1 - p.dev_share) * a.riskMult[p.risk] * signalOk * (a.realisation/100);
+  const dev  = p.annual_hours * p.dev_share * (a.devAccel/100);
+  return {mode: classify(p, a), addr, dev, total: addr + dev, usd: (addr + dev) * a.rate};
+}
+function mergeGroup(group){
+  const T = group.reduce((s,p)=>s+p.tickets,0);
+  const w = f => group.reduce((s,p)=>s+p[f]*p.tickets,0)/T;
+  const big = group.slice().sort((a,b)=>b.annual_hours-a.annual_hours)[0];
+  return {
+    id:'m'+Date.now()+Math.floor(Math.random()*1000), name:big.name, tickets:T,
+    annual_hours: group.reduce((s,p)=>s+p.annual_hours,0),
+    consistency:+w('consistency').toFixed(3), dev_share:+w('dev_share').toFixed(3), sap_signal:+w('sap_signal').toFixed(3),
+    risk: group.map(p=>p.risk).sort((a,b)=>RISK_ORDER[b]-RISK_ORDER[a])[0],
+    runbook: big.runbook, samples: group.flatMap(p=>p.samples).slice(0,6),
+    approved: group.some(p=>p.approved),
+    merged_from: group.flatMap(p=>p.merged_from.length ? p.merged_from : [p.name])
+  };
+}
+window.__scoutLogic = {classify, metrics, mergeGroup};   // exposed for testing
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const usd = n => '$' + fmt(n);
+const pct = n => (n*100).toFixed(0) + '%';
+const badge = m => `<span class="badge b-${m}">${MODE_LABEL[m]}</span>`;
+
+function normRb(rb){
+  if (!rb) return null;
+  return {symptoms:rb.symptoms||[], diagnosis_steps:rb.diagnosis_steps||[], fix_steps:rb.fix_steps||[],
+          approval_gate:rb.approval_gate||'', rollback:rb.rollback||'', success_metric:rb.success_metric||'',
+          evidence_tickets:rb.evidence_tickets||[], source:rb.source||'offline'};
+}
+function load(d){
+  const samples = d.samples || {}, rbs = d.runbooks || {};
+  S.meta = d.meta || {};
+  S.patterns = (d.patterns || []).map(r => ({
+    id:String(r.pattern), name:r.name || ('Pattern '+r.pattern), tickets:r.tickets, annual_hours:r.annual_hours,
+    consistency:r.consistency, dev_share:r.dev_share, risk:r.risk,
+    sap_signal:(r.sap_signal==null ? 1 : r.sap_signal),
+    runbook:normRb(rbs[String(r.pattern)]), samples:samples[String(r.pattern)] || [],
+    approved:true, merged_from:[]
+  }));
+  S.patterns.forEach(p => { p.approved = classify(p, A) !== 'manual'; });
+  S.sel = new Set(); S.open = null; S.history = [];
+  $('synthBadge').style.display = S.meta.synthetic ? '' : 'none';
+  render();
+}
+
+function totals(){
+  let tk=0, eff=0, addr=0, dev=0;
+  for (const p of S.patterns){
+    tk += p.tickets; eff += p.annual_hours;
+    if (!p.approved) continue;
+    const m = metrics(p, A); addr += m.addr; dev += m.dev;
+  }
+  const total = addr + dev;
+  return {tk, eff, addr, dev, total, usd: total*A.rate, share: eff ? total/eff : 0};
+}
+function waves(){
+  const order = [['self_heal','Wave 1 - Self-heal','Agent resolves; humans review a daily digest.'],
+                 ['human_in_loop','Wave 2 - Human-in-the-loop','Agent prepares the fix; a named approver signs off.'],
+                 ['needs_dev','Wave 3 - Dev-assisted','Agent drafts WRICEF / ABAP output; developers review and transport.']];
+  return order.map(([mode,title,desc]) => {
+    const items = S.patterns.filter(p=>p.approved).map(p=>({p,m:metrics(p,A)}))
+                   .filter(x=>x.m.mode===mode).sort((a,b)=>b.m.total-a.m.total);
+    const hours = items.reduce((s,x)=>s+x.m.total,0);
+    return {mode,title,desc,items,hours,usd:hours*A.rate};
+  });
+}
+
+/* ---------- rendering ---------- */
+function controlsHtml(){
+  return `<div class="card"><h2>Assumptions <span class="mute" style="font-weight:400">- adjust live in the meeting</span></h2>
+    <div class="controls">
+      <label>Blended cost per hour: <b id="l_rate">${usd(A.rate)}</b><br><input type="range" id="rate" min="10" max="150" step="5" value="${A.rate}"></label>
+      <label>Share of addressable work actually removed: <b id="l_real">${A.realisation}%</b><br><input type="range" id="realisation" min="10" max="100" step="5" value="${A.realisation}"></label>
+      <label>Self-heal needs fix consistency &ge; <b id="l_thr">${A.selfHealThr.toFixed(2)}</b><br><input type="range" id="selfHealThr" min="0.4" max="0.95" step="0.05" value="${A.selfHealThr}"></label>
+      <label>AI dev acceleration on code work: <b id="l_dev">${A.devAccel}%</b><br><input type="range" id="devAccel" min="0" max="70" step="5" value="${A.devAccel}"></label>
+    </div>
+    <div class="risk" style="margin-top:12px">Risk haircut (share kept):
+      low <input type="number" id="rm_low" min="0" max="1" step="0.05" value="${A.riskMult.low}">
+      medium <input type="number" id="rm_medium" min="0" max="1" step="0.05" value="${A.riskMult.medium}">
+      high <input type="number" id="rm_high" min="0" max="1" step="0.05" value="${A.riskMult.high}">
+      <span class="spacer" style="flex:1"></span>
+      <button data-act="resetA">Reset assumptions</button>
+    </div></div>`;
+}
+function renderControls(){ $('controls').innerHTML = controlsHtml(); bindControls(); }
+function ensureSkeleton(){
+  if ($('tbl')) return;
+  $('app').innerHTML = '<div id="kpis"></div><div id="controls"></div><div id="tbl"></div><div id="wv"></div><div id="act"></div>';
+  renderControls();
+}
+
+function render(){
+  const app = $('app');
+  if (!S.patterns.length){
+    app.innerHTML = '<div class="card empty"><h2>No data loaded</h2><p>Run <code>python run_day2.py --top 12</code> then <code>python build_ui.py</code>, or load an <code>opportunities.json</code> with the button above.</p></div>';
+    return;
+  }
+  const T = totals();
+  const rows = S.patterns.map(p=>({p,m:metrics(p,A)})).sort((a,b)=>b.m.total-a.m.total);
+  const W = waves();
+
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="v">${fmt(T.tk)}</div><div class="l">tickets analysed &middot; ${fmt(T.eff)} h/yr effort</div></div>
+    <div class="kpi"><div class="v">${fmt(T.addr)} h</div><div class="l">automatable per year (approved patterns)</div></div>
+    <div class="kpi"><div class="v">${fmt(T.dev)} h</div><div class="l">dev work accelerated (WRICEF / ABAP)</div></div>
+    <div class="kpi hl"><div class="v">${usd(T.usd)}</div><div class="l">annual savings at ${usd(A.rate)}/h</div></div>
+    <div class="kpi"><div class="v">${pct(T.share)}</div><div class="l">of total support effort</div></div>
+  </div>`;
+
+  const body = rows.map(({p,m},i)=>{
+    let h = `<tr class="row ${p.approved?'':'off'}" data-id="${esc(p.id)}">
+      <td><input type="checkbox" data-act="sel" data-id="${esc(p.id)}" ${S.sel.has(p.id)?'checked':''} title="Select to merge"></td>
+      <td><input type="checkbox" data-act="on" data-id="${esc(p.id)}" ${p.approved?'checked':''} title="Include in plan"></td>
+      <td class="mute">${i+1}</td>
+      <td><input class="name" data-act="name" data-id="${esc(p.id)}" value="${esc(p.name)}" title="${esc(p.name)}">${p.merged_from.length?`<div class="mute" style="font-size:11px;padding-left:4px">merged: ${p.merged_from.map(esc).join(' + ')}</div>`:''}</td>
+      <td class="n">${fmt(p.tickets)}</td>
+      <td class="n">${fmt(p.annual_hours)}</td>
+      <td><span class="bar"><i style="width:${Math.round(p.consistency*100)}%"></i></span>${p.consistency.toFixed(2)}</td>
+      <td class="n">${pct(p.dev_share)}</td>
+      <td><span class="badge r-${p.risk}">${p.risk}</span></td>
+      <td>${badge(m.mode)}</td>
+      <td class="n">${fmt(m.addr)}</td>
+      <td class="n">${fmt(m.dev)}</td>
+      <td class="n"><b>${usd(m.usd)}</b></td></tr>`;
+    if (S.open === p.id) h += `<tr class="detail"><td colspan="13">${detail(p,m)}</td></tr>`;
+    return h;
+  }).join('');
+
+  const table = `<div class="card"><div class="toolbar"><h2 style="margin:0">Incident patterns</h2>
+      <span class="mute">click a row for evidence &amp; runbook &middot; rename inline &middot; untick "On" to exclude</span>
+      <span class="spacer"></span>
+      <button data-act="merge" ${S.sel.size<2?'disabled':''}>Merge selected (${S.sel.size})</button>
+      <button data-act="undo" ${S.history.length?'':'disabled'}>Undo merge</button></div>
+    <div style="overflow-x:auto"><table><thead><tr>
+      <th title="Select rows to merge">Merge</th><th title="Include in plan">On</th><th>#</th><th>Pattern</th><th class="n">Tickets</th><th class="n">Effort h</th><th>Consistency</th>
+      <th class="n">Code fix</th><th>Risk</th><th>Mode</th><th class="n" title="Automatable hours per year">Auto h</th><th class="n" title="Dev-assist hours per year">Dev h</th><th class="n">Savings/yr</th>
+    </tr></thead><tbody>${body}</tbody></table></div></div>`;
+
+  const wv = `<div class="card"><h2>Suggested rollout</h2><div class="waves">${W.map(w=>`
+    <div class="wave"><h3>${w.title}</h3><div class="mute" style="font-size:12px">${esc(w.desc)}</div>
+      <div class="big">${fmt(w.hours)} h <span class="mute" style="font-size:13px;font-weight:400">&middot; ${usd(w.usd)}/yr</span></div>
+      <ul>${w.items.map(x=>`<li>${esc(x.p.name)} <span class="mute">(${fmt(x.m.total)} h)</span></li>`).join('')||'<li class="mute">none</li>'}</ul></div>`).join('')}
+    </div></div>`;
+
+  const actions = `<div class="card"><div class="toolbar"><h2 style="margin:0">Export</h2><span class="spacer"></span>
+      <button data-act="csv">Download CSV</button>
+      <button class="primary" data-act="report">Download CIO report (HTML)</button></div>
+      <details style="margin-top:8px"><summary>How is this scored?</summary>
+      <p><b>Automatable hours</b> = yearly effort &times; fix consistency &times; (1 &minus; code-fix share) &times; risk haircut &times; realisation.
+      <b>Fix consistency</b> = share of tickets resolved by one of the pattern's two standard fixes. <b>Code-fix share</b> = share of fixes that needed a developer, custom code or a transport.
+      <b>Dev-assist hours</b> = yearly effort &times; code-fix share &times; dev acceleration. Patterns with a code-fix share &ge; 20% are "Needs dev"; patterns with no concrete SAP signal stay manual.
+      All signals come from the ticket export itself - nothing is assumed about the customer's landscape.</p></details></div>`;
+
+  ensureSkeleton();
+  $('kpis').innerHTML = kpis; $('tbl').innerHTML = table; $('wv').innerHTML = wv; $('act').innerHTML = actions;
+}
+
+function detail(p, m){
+  const samples = p.samples.map(s=>`<li><b>${esc(s.id)}</b> ${esc(s.issue)}<br><span class="mute">Fix: ${esc(s.fix)}</span></li>`).join('')
+                  || '<li class="mute">No sample tickets bundled.</li>';
+  let rb;
+  if (p.runbook){
+    const r = p.runbook;
+    rb = RB_ARRAYS.map(([k,lbl])=>`<label>${lbl}<textarea rows="3" data-act="rb" data-id="${esc(p.id)}" data-field="${k}" data-arr="1">${esc(r[k].join('\n'))}</textarea></label>`).join('')
+       + RB_TEXTS.map(([k,lbl])=>`<label>${lbl}<textarea rows="2" data-act="rb" data-id="${esc(p.id)}" data-field="${k}">${esc(r[k])}</textarea></label>`).join('')
+       + `<p class="mute" style="font-size:12px;margin-bottom:0">Draft source: ${esc(r.source)} &middot; evidence: ${r.evidence_tickets.map(esc).join(', ')||'-'}</p>`;
+  } else {
+    rb = '<p class="mute">No runbook drafted for this pattern. Re-run <code>python run_day2.py --top 12</code> and rebuild.</p>';
+  }
+  return `<div class="grid2"><div><b>Evidence - sample tickets</b><ul>${samples}</ul>
+    <p class="mute" style="font-size:12px">Why "${MODE_LABEL[m.mode]}": consistency ${p.consistency.toFixed(2)}, code-fix share ${pct(p.dev_share)}, risk ${p.risk}, SAP signal ${pct(p.sap_signal)}.</p></div>
+    <div><b>Draft runbook</b> <span class="mute">(editable - a consultant must validate before automation)</span>${rb}</div></div>`;
+}
+
+/* ---------- events ---------- */
+function bindControls(){
+  const LBL = {rate:['l_rate', v=>usd(v)], realisation:['l_real', v=>v+'%'],
+               selfHealThr:['l_thr', v=>v.toFixed(2)], devAccel:['l_dev', v=>v+'%']};
+  const bind = (id, fn) => { const el=$(id); if (!el) return;
+    el.addEventListener('input', ()=>{ const v=parseFloat(el.value); fn(v); $(LBL[id][0]).textContent = LBL[id][1](v); render(); }); };
+  bind('rate', v=>A.rate=v);
+  bind('realisation', v=>A.realisation=v);
+  bind('selfHealThr', v=>A.selfHealThr=v);
+  bind('devAccel', v=>A.devAccel=v);
+  ['low','medium','high'].forEach(k=>{
+    const el=$('rm_'+k);
+    if (el) el.addEventListener('change', ()=>{ const v=parseFloat(el.value); A.riskMult[k]=isNaN(v)?A.riskMult[k]:Math.min(1,Math.max(0,v)); render(); });
+  });
+}
+function byId(id){ return S.patterns.find(p=>p.id===id); }
+
+document.addEventListener('change', e=>{
+  const t = e.target, act = t.dataset && t.dataset.act;
+  if (!act) return;
+  const p = byId(t.dataset.id);
+  if (act==='sel'){ t.checked ? S.sel.add(t.dataset.id) : S.sel.delete(t.dataset.id); render(); }
+  else if (act==='on' && p){ p.approved = t.checked; render(); }
+  else if (act==='name' && p){ p.name = t.value.trim() || p.name; render(); }
+  else if (act==='rb' && p && p.runbook){
+    const f = t.dataset.field;
+    p.runbook[f] = t.dataset.arr ? t.value.split('\n').map(s=>s.trim()).filter(Boolean) : t.value;
+  }
+});
+document.addEventListener('click', e=>{
+  const t = e.target;
+  const act = t.dataset && t.dataset.act;
+  if (act==='merge') return doMerge();
+  if (act==='undo')  return undo();
+  if (act==='resetA'){ A = defaults(); renderControls(); return render(); }
+  if (act==='csv')   return download('dodge-scout-opportunities.csv', toCsv(), 'text/csv');
+  if (act==='report')return download('dodge-scout-cio-report.html', reportHtml(), 'text/html');
+  if (act) return;                                   // clicks on inputs / textareas
+  if (t.closest('textarea,input,button,label')) return;
+  const row = t.closest('tr.row');
+  if (row){ S.open = (S.open===row.dataset.id) ? null : row.dataset.id; render(); }
+});
+$('file').addEventListener('change', ev=>{
+  const f = ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { try { load(JSON.parse(r.result)); } catch(err){ alert('Could not read that file: ' + err.message); } };
+  r.readAsText(f);
+});
+
+function doMerge(){
+  const ids = [...S.sel]; if (ids.length < 2) return;
+  const group = S.patterns.filter(p=>ids.includes(p.id));
+  S.history.push(JSON.stringify(S.patterns));
+  const merged = mergeGroup(group);
+  S.patterns = S.patterns.filter(p=>!ids.includes(p.id)); S.patterns.push(merged);
+  S.sel.clear(); S.open = merged.id; render();
+}
+function undo(){
+  if (!S.history.length) return;
+  S.patterns = JSON.parse(S.history.pop()); S.sel.clear(); S.open = null; render();
+}
+
+/* ---------- exports ---------- */
+function download(name, text, type){
+  const url = URL.createObjectURL(new Blob([text], {type:type+';charset=utf-8'}));
+  const a = document.createElement('a'); a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 500);
+}
+function toCsv(){
+  const q = v => '"' + String(v).replace(/"/g,'""') + '"';
+  const head = ['pattern','included','mode','tickets_per_year','effort_hours','consistency','dev_share','risk','automatable_hours','dev_assist_hours','annual_savings_usd'];
+  const lines = [head.join(',')];
+  S.patterns.map(p=>({p,m:metrics(p,A)})).sort((a,b)=>b.m.total-a.m.total).forEach(({p,m})=>{
+    lines.push([q(p.name), p.approved, m.mode, p.tickets, Math.round(p.annual_hours), p.consistency, p.dev_share, p.risk,
+                Math.round(m.addr), Math.round(m.dev), Math.round(m.usd)].join(','));
+  });
+  return lines.join('\n');
+}
+function reportHtml(){
+  const T = totals(), W = waves(), cust = $('customer').value.trim() || 'Customer';
+  const rows = S.patterns.filter(p=>p.approved).map(p=>({p,m:metrics(p,A)})).filter(x=>x.m.mode!=='manual')
+                .sort((a,b)=>b.m.total-a.m.total);
+  const top = rows.slice(0,5);
+  const synth = S.meta.synthetic ? '<div class="warn">Based on SYNTHETIC demo tickets - illustrative only.</div>' : '';
+  const css = `body{font:14px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#14171f;max-width:860px;margin:30px auto;padding:0 24px}
+    h1{font-size:24px;margin:0}h2{font-size:15px;margin:26px 0 8px;border-bottom:1px solid #e4e7ec;padding-bottom:4px}h3{font-size:14px;margin:18px 0 4px}
+    .sub{color:#6b7280}.kp{display:flex;gap:12px;margin:16px 0}.kp div{flex:1;border:1px solid #e4e7ec;border-radius:8px;padding:10px}
+    .kp b{display:block;font-size:22px}.kp.hl div:nth-child(3){background:#eef2ff;border-color:#c7d2fe}
+    table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px;border-bottom:1px solid #e4e7ec}
+    td.n,th.n{text-align:right}.warn{background:#fef3c7;color:#92400e;padding:8px 12px;border-radius:6px;margin:12px 0;font-size:13px}
+    .btn{float:right}.small{font-size:12px;color:#6b7280}ul{margin:4px 0 8px;padding-left:20px}
+    @media print{.btn{display:none}body{margin:0}h2{break-after:avoid}.rb{break-inside:avoid}}`;
+  const waveHtml = W.map(w=>`<h3>${esc(w.title)} - ${fmt(w.hours)} h/yr (${usd(w.usd)})</h3><div class="small">${esc(w.desc)}</div>
+      <ul>${w.items.map(x=>`<li>${esc(x.p.name)} - ${fmt(x.m.total)} h</li>`).join('')||'<li>none</li>'}</ul>`).join('');
+  const appendix = rows.filter(x=>x.p.runbook).map(({p,m})=>{ const r=p.runbook; return `<div class="rb"><h3>${esc(p.name)} <span class="small">[${MODE_LABEL[m.mode]}]</span></h3>
+      <b>Symptoms</b><ul>${r.symptoms.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+      <b>Diagnosis</b><ul>${r.diagnosis_steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+      <b>Fix</b><ul>${r.fix_steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+      <div><b>Approval gate:</b> ${esc(r.approval_gate)}</div><div><b>Rollback:</b> ${esc(r.rollback)}</div>
+      <div><b>Success metric:</b> ${esc(r.success_metric)}</div></div>`; }).join('');
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Automation Opportunity Report - ${esc(cust)}</title><style>${css}</style></head><body>
+  <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+  <h1>Automation Opportunity Report</h1><div class="sub">${esc(cust)} &middot; ${new Date().toLocaleDateString('en-GB')} &middot; generated by Dodge Scout</div>${synth}
+  <div class="kp hl"><div><b>${fmt(T.eff)} h</b>yearly support effort analysed (${fmt(T.tk)} tickets)</div>
+    <div><b>${fmt(T.total)} h</b>addressable per year (${pct(T.share)})</div><div><b>${usd(T.usd)}</b>annual savings at ${usd(A.rate)}/h</div></div>
+  <h2>Top opportunities</h2><table><thead><tr><th>#</th><th>Incident pattern</th><th>Mode</th><th class="n">Tickets/yr</th><th class="n">Hours saved</th><th class="n">Savings</th></tr></thead><tbody>
+  ${top.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.p.name)}</td><td>${MODE_LABEL[x.m.mode]}</td><td class="n">${fmt(x.p.tickets)}</td><td class="n">${fmt(x.m.total)}</td><td class="n">${usd(x.m.usd)}</td></tr>`).join('')}
+  </tbody></table>
+  <h2>Suggested rollout</h2>${waveHtml}
+  <h2>Assumptions</h2><ul><li>Blended cost ${usd(A.rate)}/h; ${A.realisation}% of addressable work removed; AI dev acceleration ${A.devAccel}% on code-related work.</li>
+  <li>Risk haircut kept: low ${A.riskMult.low}, medium ${A.riskMult.medium}, high ${A.riskMult.high}. Self-heal requires fix consistency &ge; ${A.selfHealThr.toFixed(2)}.</li>
+  <li>All figures are derived from the ticket history provided (effort annualised) and should be validated with the customer's consultants before commitment.</li></ul>
+  <h2>Appendix - draft runbooks</h2><div class="small">Drafts for human review; every step must be validated before automation.</div>${appendix||'<p>No runbooks available.</p>'}
+  </body></html>`;
+}
+
+/* ---------- boot ---------- */
+if (EMBEDDED) load(EMBEDDED); else render();
+})();
+</script>
+</body>
+</html>

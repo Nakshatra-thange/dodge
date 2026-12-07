@@ -1,10 +1,4 @@
-"""
-Realistic SAP AMS incident patterns used to generate SYNTHETIC tickets.
 
-Each pattern describes one recurring incident type. The ground-truth fields
-(automation_class, risk) are ONLY used to validate Scout's output later.
-Scout itself never sees them.
-"""
 
 import random
 

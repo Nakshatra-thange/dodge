@@ -1,9 +1,4 @@
-"""
-Generate SYNTHETIC SAP AMS tickets (CSV) that mimic a real ITSM export.
 
-Usage:
-    python -m scout.generate --n 1500 --seed 42 --out data/tickets.csv
-"""
 
 import argparse
 import random
