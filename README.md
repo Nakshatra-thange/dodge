@@ -10,6 +10,9 @@ Built as a feature an FDE can use in a first customer meeting - not a replica of
 
 An FDE's job before a deal closes is to show the customer, concretely, what changes. Normally that takes weeks of discovery. Most of the answer is already sitting in the customer's ticket history: recurring incidents, how they were fixed, and how long each took. Scout turns that history into a ranked automation backlog, an ROI number and draft runbooks - in one sitting.
 
+## Architecture
+
+![architecture](diagram.png)
 ## What it does
 
 ```
